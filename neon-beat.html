@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sakura Rhythm</title>
+<title>Neon Beat</title>
 <meta name="claude:search" content="Game ritme 4 jalur bergaya neon futuristik. Ketuk not mengikuti musik synth pop atau file audio sendiri. Mirip Guitar Hero.">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&display=swap" rel="stylesheet">
 <style>
@@ -78,11 +78,17 @@ section b,section small{overflow-wrap:anywhere}
 section label{width:auto;display:flex;align-items:center;gap:1cqw;font-size:1.4cqw}
 #bpm{width:9cqw!important}
 #diff,.act{display:flex;gap:.5cqw}#menu #diff button,.act button{flex:1;padding:.8cqw 0;font-size:1.25cqw}
+#card{position:fixed;left:50%;top:50%;width:min(100vw,177.7vh);aspect-ratio:16/9;translate:-50% -50%;container-type:inline-size;background:#0b2545;overflow:auto;touch-action:auto;text-align:center;font-size:2cqw}
+#card[hidden]{display:none}
+@media (orientation:portrait){#card{width:min(100vh,177.7vw);rotate:90deg}}
+#card h2{margin:2cqw;font-size:5cqw;color:#ffc857}
+#card button{width:auto;margin:.6cqw;padding:1cqw 2cqw;font-size:1.8cqw}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="home"><i style="left:0%;top:0%;rotate:0deg"></i><i style="left:37%;top:53%;rotate:47deg"></i><i style="left:74%;top:35%;rotate:94deg"></i><i style="left:14%;top:17%;rotate:141deg"></i><i style="left:51%;top:70%;rotate:188deg"></i><i style="left:88%;top:52%;rotate:235deg"></i><i style="left:28%;top:34%;rotate:282deg"></i><i style="left:65%;top:16%;rotate:329deg"></i><i style="left:5%;top:69%;rotate:376deg"></i><i style="left:42%;top:51%;rotate:423deg"></i><i style="left:79%;top:33%;rotate:470deg"></i><i style="left:19%;top:15%;rotate:517deg"></i><i style="left:56%;top:68%;rotate:564deg"></i><i style="left:93%;top:50%;rotate:611deg"></i><b class="moon"></b><svg viewBox="0 0 400 320" aria-hidden="true"><path d="M197 10h6v45h-6z" fill="#ffd38a"/><path d="M140 80q24.0 -6 36.0 -30h48.0q12.0 24 36.0 30z" fill="#0d2b3e"/><rect x="167.0" y="80" width="66.0" height="34" fill="#c8505a"/><path d="M179.0 90h12v16h-12zM194 90h12v16h-12zM209.0 90h12v16h-12z" fill="#ffd38a"/><path d="M118 144q32.800000000000004 -6 49.199999999999996 -30h65.60000000000001q16.400000000000002 24 49.199999999999996 30z" fill="#0d2b3e"/><rect x="154.9" y="144" width="90.2" height="34" fill="#c8505a"/><path d="M171.3 154h12v16h-12zM194 154h12v16h-12zM216.7 154h12v16h-12z" fill="#ffd38a"/><path d="M96 208q41.6 -6 62.4 -30h83.2q20.8 24 62.4 30z" fill="#0d2b3e"/><rect x="142.8" y="208" width="114.4" height="34" fill="#c8505a"/><path d="M163.6 218h12v16h-12zM194 218h12v16h-12zM224.4 218h12v16h-12z" fill="#ffd38a"/><path d="M74 272q50.400000000000006 -6 75.6 -30h100.80000000000001q25.200000000000003 24 75.6 30z" fill="#0d2b3e"/><rect x="130.7" y="272" width="138.60000000000002" height="34" fill="#c8505a"/><path d="M155.9 282h12v16h-12zM194 282h12v16h-12zM232.1 282h12v16h-12z" fill="#ffd38a"/><path d="M40 306h320v14H40z" fill="#0d2b3e"/></svg><div class="box user">🌸 Pemain<small>Skor terbaik: <span id="hb">0</span></small></div><h2>Sakura<br>Rhythm<small>Main · Buat · Bagikan</small></h2><a data-go="off" role="button" class="box gear">⚙</a><div class="box mission">🏮 Misi harian<small>Selesaikan 3 lagu: <span id="hm">0</span>/3</small><progress id="hp" max="3" value="0"></progress></div><a data-go="" role="button" class="play">▶ Main<small>Mulai perjalanan ritmemu</small></a><div class="cards"><a data-go="file" role="button" class="box"><em>🎵</em>Lagu<small>Pilih lagumu ›</small></a><a data-go="code" role="button" class="box"><em>✏️</em>Editor<small>Rekam not ›</small></a><a data-go="code" role="button" class="box"><em>👥</em>Komunitas<small>Bagikan kode ›</small></a><a data-go="rec" role="button" class="box"><em>🏆</em>Rekor<small>Cek skor ›</small></a></div><nav><a class="on">Beranda</a><a data-go="file" role="button" class="">Pustaka</a><a data-go="code" role="button" class="">Editor</a><a data-go="rec" role="button" class="">Prestasi</a><a data-go="rec" role="button" class="">Profil</a></nav></div>
+<div id="home"><i style="left:0%;top:0%;rotate:0deg"></i><i style="left:37%;top:53%;rotate:47deg"></i><i style="left:74%;top:35%;rotate:94deg"></i><i style="left:14%;top:17%;rotate:141deg"></i><i style="left:51%;top:70%;rotate:188deg"></i><i style="left:88%;top:52%;rotate:235deg"></i><i style="left:28%;top:34%;rotate:282deg"></i><i style="left:65%;top:16%;rotate:329deg"></i><i style="left:5%;top:69%;rotate:376deg"></i><i style="left:42%;top:51%;rotate:423deg"></i><i style="left:79%;top:33%;rotate:470deg"></i><i style="left:19%;top:15%;rotate:517deg"></i><i style="left:56%;top:68%;rotate:564deg"></i><i style="left:93%;top:50%;rotate:611deg"></i><b class="moon"></b><svg viewBox="0 0 400 320" aria-hidden="true"><path d="M197 10h6v45h-6z" fill="#ffd38a"/><path d="M140 80q24.0 -6 36.0 -30h48.0q12.0 24 36.0 30z" fill="#0d2b3e"/><rect x="167.0" y="80" width="66.0" height="34" fill="#c8505a"/><path d="M179.0 90h12v16h-12zM194 90h12v16h-12zM209.0 90h12v16h-12z" fill="#ffd38a"/><path d="M118 144q32.800000000000004 -6 49.199999999999996 -30h65.60000000000001q16.400000000000002 24 49.199999999999996 30z" fill="#0d2b3e"/><rect x="154.9" y="144" width="90.2" height="34" fill="#c8505a"/><path d="M171.3 154h12v16h-12zM194 154h12v16h-12zM216.7 154h12v16h-12z" fill="#ffd38a"/><path d="M96 208q41.6 -6 62.4 -30h83.2q20.8 24 62.4 30z" fill="#0d2b3e"/><rect x="142.8" y="208" width="114.4" height="34" fill="#c8505a"/><path d="M163.6 218h12v16h-12zM194 218h12v16h-12zM224.4 218h12v16h-12z" fill="#ffd38a"/><path d="M74 272q50.400000000000006 -6 75.6 -30h100.80000000000001q25.200000000000003 24 75.6 30z" fill="#0d2b3e"/><rect x="130.7" y="272" width="138.60000000000002" height="34" fill="#c8505a"/><path d="M155.9 282h12v16h-12zM194 282h12v16h-12zM232.1 282h12v16h-12z" fill="#ffd38a"/><path d="M40 306h320v14H40z" fill="#0d2b3e"/></svg><a data-go="shop" role="button" class="box user"><span id="u">Toko</span><small>Skor terbaik: <span id="hb">0</span></small></a><h2>Neon<br>Beat<small>Main · Buat · Bagikan</small></h2><a data-go="off" role="button" class="box gear">⚙</a><div class="box mission">🏮 Misi harian<small>Selesaikan 3 lagu: <span id="hm">0</span>/3</small><progress id="hp" max="3" value="0"></progress></div><a data-go="" role="button" class="play">▶ Main<small>Mulai perjalanan ritmemu</small></a><div class="cards"><a data-go="file" role="button" class="box"><em>🎵</em>Lagu<small>Pilih lagumu ›</small></a><a data-go="code" role="button" class="box"><em>✏️</em>Editor<small>Rekam not ›</small></a><a data-go="code" role="button" class="box"><em>👥</em>Komunitas<small>Bagikan kode ›</small></a><a data-go="rec" role="button" class="box"><em>🏆</em>Rekor<small>Cek skor ›</small></a></div><nav><a class="on">Beranda</a><a data-go="file" role="button" class="">Pustaka</a><a data-go="code" role="button" class="">Editor</a><a data-go="rec" role="button" class="">Prestasi</a><a data-go="rec" role="button" class="">Profil</a></nav></div>
+<div id="card" hidden></div>
 <div id="hud" hidden><button id="pause" aria-label="Jeda">⏸</button><button id="stop" hidden>Selesai</button><button class="fv">⚡<br>FEVER</button><button class="fv r">⚡<br>FEVER</button></div>
 <div id="menu" hidden>
 <header><button id="back">‹</button><h3>🌸 Pustaka Lagu</h3><input id="q" placeholder="Cari lagu / artis"><label class="scan">🎵 Scan musik<input id="file" type="file" multiple accept="audio/*,.flac,.m4a,.ogg,.opus" hidden></label><select id="sort"><option value="t">Judul</option><option value="a">Artis</option><option value="d">Durasi</option></select></header>
@@ -97,7 +103,7 @@ section label{width:auto;display:flex;align-items:center;gap:1cqw;font-size:1.4c
 </div>
 <script>
 const $=i=>document.getElementById(i),c=$('c'),g=c.getContext('2d',{alpha:false}),col=['#4fe0d0','#ff7a6b','#ffc857','#b99cff'];
-let fm=0,fe=0,diff=1,sel={f:null,t:'Lagu bawaan',a:'Synth kode'},songs=[sel],view='all',paused=false,bg,q=[],qi=0,au=null,rec=false,made=[],name='';
+let fmiss=0,last=0,fm=0,fe=0,diff=1,sel={f:null,t:'Lagu bawaan',a:'Synth kode'},songs=[sel],view='all',paused=false,bg,q=[],qi=0,au=null,rec=false,made=[],name='';
 let ac,out,noise,notes,t0,len,playing=false,score,combo,maxC,hit,flash=[0,0,0,0],msg='',offset=0,best=0;
 try{best=+localStorage.nb||0;offset=+localStorage.nbo||0}catch(e){}
 $('off').value=offset;$('ov').textContent=offset+' ms';
@@ -107,6 +113,26 @@ function tone(f,t,d,type,v){const o=ac.createOscillator(),a=ac.createGain();o.ty
 function hiss(t,d,v){const s=ac.createBufferSource(),a=ac.createGain();s.buffer=noise;a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(a).connect(out);s.start(t);s.stop(t+d)}
 
 const say=m=>$('res').textContent=m;
+function load(blob){return new Promise(r=>{const a=new Audio();a.preload='auto';const no=()=>{URL.revokeObjectURL(a.src);r(null)};a.onloadedmetadata=()=>r(a);a.onerror=no;setTimeout(()=>a.readyState||no(),8000);a.src=URL.createObjectURL(blob)})}
+async function cleanFlac(f){
+ const u=new Uint8Array(await f.slice(0,2e7).arrayBuffer());
+ let s=0;if(u[0]==73&&u[1]==68&&u[2]==51)s=10+(u[6]<<21|u[7]<<14|u[8]<<7|u[9]);
+ if(String.fromCharCode(...u.subarray(s,s+4))!='fLaC')return;
+ let i=s+4;while(i+4<u.length){const h=u[i];i+=4+(u[i+1]<<16|u[i+2]<<8|u[i+3]);if(h&128)break}
+ return new Blob([u.slice(s,s+4),new Uint8Array([128,0,0,34]),u.slice(s+8,s+42),f.slice(i)],{type:'audio/flac'});
+}
+function wav(b){
+ const ch=Math.min(2,b.numberOfChannels),n=b.length,v=new DataView(new ArrayBuffer(44+n*ch*2)),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+ w(0,'RIFF');v.setUint32(4,36+n*ch*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);v.setUint32(24,b.sampleRate,true);v.setUint32(28,b.sampleRate*ch*2,true);v.setUint16(32,ch*2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*ch*2,true);
+ for(let c=0;c<ch;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)v.setInt16(44+(i*ch+c)*2,Math.max(-1,Math.min(1,d[i]))*32767,true)}
+ return new Blob([v],{type:'audio/wav'});
+}
+async function openAudio(f,ctx){
+ let a=await load(f);if(a)return a;
+ const c=await cleanFlac(f).catch(()=>null);
+ if(c&&(a=await load(c)))return a;
+ try{return await load(wav(await ctx.decodeAudioData(await (c||f).arrayBuffer())))}catch(e){return null}
+}
 function readChart(){
  try{const o=JSON.parse(decodeURIComponent(escape(atob($('code').value.trim().replace(/^NB1\./,'')))));
   if(o.d.length&&o.d.length<6000&&o.d.every(a=>Number.isFinite(a[0])&&[0,1,2,3].includes(a[1])))return o}catch(e){}
@@ -114,6 +140,7 @@ function readChart(){
 function quiet(){if(au){au.pause();URL.revokeObjectURL(au.src);au=null}if(ac){ac.close();ac=null}}
 let busy=false;
 async function start(mode){
+ last=mode;$('card').hidden=true;
  if(busy)return;busy=true;try{await begin(mode)}finally{busy=false}
 }
 async function begin(mode){
@@ -126,9 +153,8 @@ async function begin(mode){
  ac=new AudioContext();ac.resume();out=ac.createGain();out.connect(ac.destination);
  noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);noise.getChannelData(0).forEach((_,i,a)=>a[i]=Math.random()*2-1);
  if(f){
-  au=new Audio();au.preload='auto';
-  const ok=await new Promise(r=>{au.onloadedmetadata=()=>r(true);au.onerror=()=>r(false);au.src=URL.createObjectURL(f)});
-  if(!ok){quiet();return say('HP ini tidak bisa memutar file tersebut. Coba MP3 atau M4A.')}
+  say('Memuat lagu...');au=await openAudio(f,ac);
+  if(!au){quiet();return say('Lagu ini tetap gagal dibuka. Konversi ke FLAC 16-bit atau MP3.')}
  }
  const bpm=f?Math.min(200,Math.max(60,+$('bpm').value||100)):120,b=60/bpm;
  const dur=f&&Number.isFinite(au.duration)?au.duration:f?240:48;
@@ -151,7 +177,7 @@ async function begin(mode){
  }
  if(ch)notes=ch.d.map(a=>({t:a[0]/1000,l:a[1]})).sort((x,y)=>x.t-y.t);
  score=combo=maxC=hit=0;msg=ch&&Math.abs(ch.len-dur)>3?'Durasi lagu beda':'';
- fm=0;fe=-99;paused=false;document.querySelectorAll('.fv').forEach(b=>b.hidden=rec);$('pause').textContent='⏸';$('hud').hidden=false;$('stop').hidden=true;playing=true;$('menu').hidden=true;$('home').hidden=true;
+ fm=0;fmiss=0;fe=-99;paused=false;document.querySelectorAll('.fv').forEach(b=>b.hidden=rec);$('pause').textContent='⏸';$('hud').hidden=false;$('stop').hidden=true;playing=true;$('menu').hidden=true;$('home').hidden=true;
  if(f){const a=au;a.onended=end;setTimeout(()=>{if(au===a&&playing)a.play().catch(()=>{end();say('Lagu gagal diputar. Coba lagi.')})},2200)}
 }
 const now=()=>(au&&au.currentTime>0?au.currentTime:au?Math.min(0,ac.currentTime-t0):ac.currentTime-t0)-offset/1000;
@@ -169,7 +195,8 @@ function press(l){
 }
 function end(){
  if(!playing)return;
- if(!rec&&(au?au.ended:now()>len)){day.n++;try{localStorage.srd=JSON.stringify(day)}catch(e){}}
+ const done=au?au.ended:now()>len;
+ if(!rec&&done){day.n++;try{localStorage.srd=JSON.stringify(day)}catch(e){}}
  playing=false;quiet();$('menu').hidden=false;$('home').hidden=false;$('hud').hidden=true;
  if(rec){
   if(!made.length)return say('Belum ada not yang direkam.');
@@ -177,13 +204,13 @@ function end(){
   return show('tpl');say(made.length+' not tersimpan. Salin kodenya untuk dibagikan.');
  }
  best=Math.max(best,score);try{localStorage.nb=best}catch(e){}
- say(`Skor ${score}, akurasi ${Math.round(hit/(notes.length||1)*100)}%, combo ${maxC}, rekor ${best}`);
+ say('');result(done);
 }
 function scene(W,H){
  const b=document.createElement('canvas');b.width=W;b.height=H;const x=b.getContext('2d');
  const P=(f,...p)=>{x.fillStyle=f;x.beginPath();for(let i=0;i<p.length;i+=2)x.lineTo(p[i]*W,p[i+1]*H);x.fill()};
  const O=(f,a,y,r)=>{x.fillStyle=f;x.beginPath();x.arc(a*W,y*H,r*H,0,7);x.fill()};
- const sky=x.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#0b2545');sky.addColorStop(.6,'#1f6f78');sky.addColorStop(1,'#f28f79');
+ const sky=x.createLinearGradient(0,0,0,H);sky.addColorStop(0,bgc[0]);sky.addColorStop(.6,bgc[1]);sky.addColorStop(1,bgc[2]);
  x.fillStyle=sky;x.fillRect(0,0,W,H);
  O('#ffe9c4',.73,.2,.09);
  P('#17475f',0,.75,.2,.38,.42,.75);P('#ffd9cf',.168,.44,.2,.38,.235,.442,.2,.425);
@@ -222,7 +249,7 @@ function draw(){
   const k=1-(n.t-t)/1.8;
   if(k<0)break;
   if(n.done)continue;
-  if(n.t-t<-.16){n.done=true;combo=0;fm=Math.max(0,fm-8);judge('MISS');continue}
+  if(n.t-t<-.16){n.done=true;combo=0;if(fm>=100){if(++fmiss>=15){fm=0;fmiss=0}}else fm=Math.max(0,fm-8);judge('MISS');continue}
   const y=top+(hy-top)*k,x=X(n.l+.5,y),w=lw(y)*.82,h=H*(.025+.04*k);
   if(prev&&prev.t==n.t){const a=X(prev.l+.5,y);g.fillStyle='#fff';g.fillRect(Math.min(a,x),y-2,Math.abs(x-a),4)}
   prev=n;
@@ -234,6 +261,7 @@ function draw(){
  if(msg)text(msg,W/2,H*.45,H*.075,msg=='MISS'?'#ff7a6b':msg=='PERFECT'?'#4fe0d0':'#ffe9c4');
  if(rec)text('REKAM: '+made.length+' not',W/2,H*.55,H*.045);
  else{text(fever?'FEVER x2':ready?'FEVER SIAP!':'FEVER',W*.85,H*.07,H*.035,fever||ready?'#ffc857':'#fff');pill(W*.85,H*.11,W*.2,H*.035,'#0d2b3e');const v=W*.2*(fever?(fe-t)/10:fm/100);if(v>0)pill(W*.75+v/2,H*.11,v,H*.035,'#ffc857')}
+ text(face(),W*.07,H*.4,H*.11);
  g.globalAlpha=1;
  if(!au&&t>len+1)end();
 }
@@ -241,11 +269,42 @@ c.onpointerdown=e=>press(Math.max(0,Math.min(3,Math.floor((e.offsetX/c.clientWid
 onkeydown=e=>{const l='dfjk'.indexOf(e.key.toLowerCase());if(l>=0&&!e.repeat)press(l)};
 let day={d:new Date().toDateString(),n:0};
 try{const o=JSON.parse(localStorage.srd);if(o.d==day.d)day=o}catch(e){}
-const stats=()=>{$('hb').textContent=best;$('hm').textContent=Math.min(3,day.n);$('hp').value=day.n};
+let bgc=['#0b2545','#1f6f78','#f28f79'],shop={c:0,own:['cat','teal'],hero:'cat',acc:'',skin:'teal'};
+try{Object.assign(shop,JSON.parse(localStorage.nbshop))}catch(e){}
+const items=[['cat','hero','🐱','Mika',0],['fox','hero','🦊','Kitsu',150],['bunny','hero','🐰','Bomi',250],['panda','hero','🐼','Pao',400],
+['ribbon','acc','🎀','Pita',80],['phones','acc','🎧','Headset',150],['crown','acc','👑','Mahkota',500],
+['teal','skin','🌅','Senja',0,['#4fe0d0','#ff7a6b','#ffc857','#b99cff'],['#0b2545','#1f6f78','#f28f79']],
+['candy','skin','🍭','Permen',300,['#ff5fa2','#5fd4ff','#fff06a','#7dff9a'],['#2a0a4a','#7b2f8f','#ff8fc7']],
+['gold','skin','🏆','Emas',600,['#ffd700','#fff0b0','#ffb300','#ffe066'],['#120c02','#3d2b05','#8a6410']]];
+const icon=id=>(items.find(x=>x[0]==id)||[])[2]||'';
+const face=()=>icon(shop.hero)+icon(shop.acc);
+function wear(){const k=items.find(x=>x[0]==shop.skin);col.splice(0,4,...k[5]);bgc=k[6];bg=null;try{localStorage.nbshop=JSON.stringify(shop)}catch(e){}}
+function card(title,lines,buttons){
+ const el=(t,v)=>{const e=document.createElement(t);e.textContent=v;return e};
+ const btns=buttons.map(([v,fn])=>{const b=el('button',v);b.onclick=fn;return b});
+ $('card').replaceChildren(el('h2',title),...lines.map(v=>el('p',v)),...btns);$('card').hidden=false;
+}
+const close=()=>{$('card').hidden=true;stats()};
+function result(done){
+ const acc=Math.round(hit/(notes.length||1)*100),coin=done&&hit?Math.floor(score/500)+10:0;
+ shop.c+=coin;wear();
+ const rank=acc>=95?'S':acc>=85?'A':acc>=70?'B':acc>=50?'C':'D';
+ card(done?'LAGU SELESAI · '+rank:'FAILED',[face(),`Berhasil ${acc}% (${hit}/${notes.length} not)`,`Poin ${score} · Combo maks ${maxC} · Rekor ${best}`,done?`+${coin} 🪙 (total ${shop.c})`:'Lagu dihentikan, tidak dapat koin.'],
+  [['↻ Main lagi',()=>start(last)],['Pilih lagu',close],['🛍 Toko',store]]);
+}
+function store(){
+ card('TOKO',[face()+'  ·  '+shop.c+' 🪙'],[...items.map(([id,type,ic,nm,price])=>[`${ic} ${nm} ${shop[type]==id?'✓':shop.own.includes(id)?'Pakai':price+' 🪙'}`,()=>{
+  if(!shop.own.includes(id)){if(shop.c<price)return;shop.c-=price;shop.own.push(id);shop[type]=id}
+  else shop[type]=type=='acc'&&shop.acc==id?'':id;
+  wear();store();
+ }]),['Tutup',close]]);
+}
+wear();
+const stats=()=>{$('u').textContent=face()+' '+shop.c+' 🪙 · Toko';$('hb').textContent=best;$('hm').textContent=Math.min(3,day.n);$('hp').value=day.n};
 stats();
 $('stop').onclick=end;
 $('back').onclick=()=>{stats();$('menu').hidden=true};
-document.querySelectorAll('.fv').forEach(b=>b.onpointerdown=()=>{if(playing&&!paused&&!rec&&fm>=100){fe=now()+10;fm=0}});
+document.querySelectorAll('.fv').forEach(b=>b.onpointerdown=()=>{if(playing&&!paused&&!rec&&fm>=100){fe=now()+10;fm=0;fmiss=0}});
 let favs=[],bpms={},art='';
 try{favs=JSON.parse(localStorage.srf||'[]');bpms=JSON.parse(localStorage.srb||'{}')}catch(e){}
 const keep=()=>{try{localStorage.srf=JSON.stringify(favs);localStorage.srb=JSON.stringify(bpms)}catch(e){}};
@@ -310,7 +369,7 @@ $('fav').onclick=()=>{const k=key(sel);favs=favs.includes(k)?favs.filter(v=>v!=k
 document.querySelectorAll('aside button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 document.querySelectorAll('#diff button').forEach((b,i,all)=>{b.onclick=()=>{diff=i;all.forEach((o,j)=>o.classList.toggle('on',i==j))};if(i==diff)b.className='on'});
 document.querySelectorAll('#home a[data-go]').forEach(a=>a.onclick=()=>{
- const go=a.dataset.go;$('menu').hidden=false;show(go=='code'?'tpl':go=='off'?'set':'all');say(go=='rec'?'Skor terbaik: '+best:'');
+ const go=a.dataset.go;if(go=='shop'||a.textContent=='Profil')return store();$('menu').hidden=false;show(go=='code'?'tpl':go=='off'?'set':'all');say(go=='rec'?'Skor terbaik: '+best:'');
 });
 show('all');pick(sel);
 $('copy').onclick=()=>{$('code').select();navigator.clipboard?.writeText($('code').value).then(()=>say('Kode disalin.'),()=>say('Salin manual dari kotak kode.'))};
