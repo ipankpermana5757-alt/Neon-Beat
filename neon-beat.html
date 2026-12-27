@@ -11,7 +11,7 @@
 html,body{height:100%;margin:0}
 body{background:#12062b;color:#f4efff;font:600 15px Orbitron,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none}
 canvas{width:100%;height:100%;display:block}
-@media (orientation:portrait){canvas{position:fixed;top:0;left:100%;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}}
+@media (orientation:portrait){#c{position:fixed;top:0;left:100%;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}}
 #menu{position:fixed;inset:0;display:flex;flex-direction:column;gap:14px;justify-content:safe center;align-items:center;text-align:center;padding:24px;overflow:auto;touch-action:pan-y;background:#12062be6}
 #menu[hidden]{display:none}
 h1{font-size:44px;margin:0;font-weight:900;color:#ff4f8b}
@@ -83,12 +83,33 @@ section label{width:auto;display:flex;align-items:center;gap:1cqw;font-size:1.4c
 @media (orientation:portrait){#card{width:min(100vh,177.7vw);rotate:90deg}}
 #card h2{margin:2cqw;font-size:5cqw;color:#ffc857}
 #card button{width:auto;margin:.6cqw;padding:1cqw 2cqw;font-size:1.8cqw}
+.res{display:grid;grid-template-columns:1fr 1.2fr;gap:2cqw;padding:3cqw;align-items:center}
+.rank b{font:900 17cqw Orbitron,sans-serif;color:#ffc857;text-shadow:.6cqw .6cqw #c8505a}
+.rank i{font-size:7cqw;font-style:normal;display:inline-block}.rank i:first-child{scale:-1 1}
+.rank.no b{color:#ff7a6b}.rank p{margin:0;font:900 3cqw Orbitron,sans-serif}.rank span{font-size:5cqw}
+.res dl{display:grid;grid-template-columns:auto auto;gap:1cqw;margin:0;text-align:left;font-size:2.4cqw;background:#081c2b;border-radius:2cqw;padding:2cqw}
+.res dd{margin:0;text-align:right;font-weight:900}
+#card .res button.go{background:#ff6f61}
+#ed{position:fixed;left:50%;top:50%;width:min(100vw,177.7vh);aspect-ratio:16/9;translate:-50% -50%;container-type:inline-size;background:#0b2545;display:flex;flex-direction:column;gap:1cqw;padding:1cqw;box-sizing:border-box}
+#ed[hidden]{display:none}
+@media (orientation:portrait){#ed{width:min(100vh,177.7vw);rotate:90deg}}
+#ed .bar{display:flex;gap:.8cqw;align-items:center;font-size:1.5cqw;white-space:nowrap;overflow:hidden}
+#ed button{width:auto;font:600 1.5cqw system-ui,sans-serif;padding:1cqw 1.3cqw;box-shadow:none}
+#ec{touch-action:none}
+#ed:not([hidden]){display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 27%}
+#ed #ec{grid-area:1/1/3/2;width:100%;height:100%;min-width:0;min-height:0;contain:size}
+#ed .bar{grid-column:2;flex-wrap:wrap;white-space:normal;align-content:flex-start;min-height:0;overflow:auto;touch-action:auto}
+#ed #en{flex:1;min-width:0;overflow-wrap:anywhere}
+#ed #ei{flex:none;width:100%}
+#ed .tl.on{background:#ff6f61}#ei{flex:1;overflow:hidden}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div id="home"><i style="left:0%;top:0%;rotate:0deg"></i><i style="left:37%;top:53%;rotate:47deg"></i><i style="left:74%;top:35%;rotate:94deg"></i><i style="left:14%;top:17%;rotate:141deg"></i><i style="left:51%;top:70%;rotate:188deg"></i><i style="left:88%;top:52%;rotate:235deg"></i><i style="left:28%;top:34%;rotate:282deg"></i><i style="left:65%;top:16%;rotate:329deg"></i><i style="left:5%;top:69%;rotate:376deg"></i><i style="left:42%;top:51%;rotate:423deg"></i><i style="left:79%;top:33%;rotate:470deg"></i><i style="left:19%;top:15%;rotate:517deg"></i><i style="left:56%;top:68%;rotate:564deg"></i><i style="left:93%;top:50%;rotate:611deg"></i><b class="moon"></b><svg viewBox="0 0 400 320" aria-hidden="true"><path d="M197 10h6v45h-6z" fill="#ffd38a"/><path d="M140 80q24.0 -6 36.0 -30h48.0q12.0 24 36.0 30z" fill="#0d2b3e"/><rect x="167.0" y="80" width="66.0" height="34" fill="#c8505a"/><path d="M179.0 90h12v16h-12zM194 90h12v16h-12zM209.0 90h12v16h-12z" fill="#ffd38a"/><path d="M118 144q32.800000000000004 -6 49.199999999999996 -30h65.60000000000001q16.400000000000002 24 49.199999999999996 30z" fill="#0d2b3e"/><rect x="154.9" y="144" width="90.2" height="34" fill="#c8505a"/><path d="M171.3 154h12v16h-12zM194 154h12v16h-12zM216.7 154h12v16h-12z" fill="#ffd38a"/><path d="M96 208q41.6 -6 62.4 -30h83.2q20.8 24 62.4 30z" fill="#0d2b3e"/><rect x="142.8" y="208" width="114.4" height="34" fill="#c8505a"/><path d="M163.6 218h12v16h-12zM194 218h12v16h-12zM224.4 218h12v16h-12z" fill="#ffd38a"/><path d="M74 272q50.400000000000006 -6 75.6 -30h100.80000000000001q25.200000000000003 24 75.6 30z" fill="#0d2b3e"/><rect x="130.7" y="272" width="138.60000000000002" height="34" fill="#c8505a"/><path d="M155.9 282h12v16h-12zM194 282h12v16h-12zM232.1 282h12v16h-12z" fill="#ffd38a"/><path d="M40 306h320v14H40z" fill="#0d2b3e"/></svg><a data-go="shop" role="button" class="box user"><span id="u">Toko</span><small>Skor terbaik: <span id="hb">0</span></small></a><h2>Neon<br>Beat<small>Main · Buat · Bagikan</small></h2><a data-go="off" role="button" class="box gear">⚙</a><div class="box mission">🏮 Misi harian<small>Selesaikan 3 lagu: <span id="hm">0</span>/3</small><progress id="hp" max="3" value="0"></progress></div><a data-go="" role="button" class="play">▶ Main<small>Mulai perjalanan ritmemu</small></a><div class="cards"><a data-go="file" role="button" class="box"><em>🎵</em>Lagu<small>Pilih lagumu ›</small></a><a data-go="code" role="button" class="box"><em>✏️</em>Editor<small>Rekam not ›</small></a><a data-go="code" role="button" class="box"><em>👥</em>Komunitas<small>Bagikan kode ›</small></a><a data-go="rec" role="button" class="box"><em>🏆</em>Rekor<small>Cek skor ›</small></a></div><nav><a class="on">Beranda</a><a data-go="file" role="button" class="">Pustaka</a><a data-go="code" role="button" class="">Editor</a><a data-go="rec" role="button" class="">Prestasi</a><a data-go="rec" role="button" class="">Profil</a></nav></div>
 <div id="card" hidden></div>
+<div id="ed" hidden><div class="bar"><button id="ex">‹</button><b id="en"></b><span id="ei"></span><button class="tl on">Tap</button><button class="tl">Hold</button><button class="tl">Slide</button><button class="tl">Flick</button></div><canvas id="ec"></canvas>
+<div class="bar"><button id="ep">▶</button><button id="ea">✨ Deteksi otomatis</button><button id="eu">↶</button><button id="ez">🔍−</button><button id="eZ">🔍+</button><button id="es">Snap: mati</button><button id="et">Test Play</button><button id="ev">Simpan</button></div></div>
 <div id="hud" hidden><button id="pause" aria-label="Jeda">⏸</button><button id="stop" hidden>Selesai</button><button class="fv">⚡<br>FEVER</button><button class="fv r">⚡<br>FEVER</button></div>
 <div id="menu" hidden>
 <header><button id="back">‹</button><h3>🌸 Pustaka Lagu</h3><input id="q" placeholder="Cari lagu / artis"><label class="scan">🎵 Scan musik<input id="file" type="file" multiple accept="audio/*,.flac,.m4a,.ogg,.opus" hidden></label><select id="sort"><option value="t">Judul</option><option value="a">Artis</option><option value="d">Durasi</option></select></header>
@@ -99,7 +120,7 @@ section label{width:auto;display:flex;align-items:center;gap:1cqw;font-size:1.4c
 <p id="res"></p></main>
 <section><div id="cover">🌸</div><b id="st"></b><small id="sa"></small><label>BPM <input id="bpm" type="number" min="60" max="200"></label>
 <div id="diff"><button>Easy</button><button>Normal</button><button>Hard</button><button>Expert</button></div>
-<div class="act"><button id="fav">♡</button><button data-l="2">● Rekam</button></div><button class="go" data-l="0">▶ Main</button></section>
+<div class="act"><button id="fav">♡</button><button data-l="2">● Rekam</button><button id="edit">✏️ Edit</button></div><button class="go" data-l="0">▶ Main</button></section>
 </div>
 <script>
 const $=i=>document.getElementById(i),c=$('c'),g=c.getContext('2d',{alpha:false}),col=['#4fe0d0','#ff7a6b','#ffc857','#b99cff'];
@@ -135,7 +156,7 @@ async function openAudio(f,ctx){
 }
 function readChart(){
  try{const o=JSON.parse(decodeURIComponent(escape(atob($('code').value.trim().replace(/^NB1\./,'')))));
-  if(o.d.length&&o.d.length<6000&&o.d.every(a=>Number.isFinite(a[0])&&[0,1,2,3].includes(a[1])))return o}catch(e){}
+  if(o.d.length&&o.d.length<6000&&o.d.every(a=>Number.isFinite(a[0])&&[0,1,2,3].includes(a[1])&&[0,1,2,3].includes(a[2]||0)&&Number.isFinite(a[3]||0)&&[0,1,2,3].includes(a[4]??a[1])))return o}catch(e){}
 }
 function quiet(){if(au){au.pause();URL.revokeObjectURL(au.src);au=null}if(ac){ac.close();ac=null}}
 let busy=false;
@@ -175,24 +196,46 @@ async function begin(mode){
    if(diff>1&&i%(diff==3?8:16)==0)notes.push({t,l:(l+2)%4});
   }
  }
- if(ch)notes=ch.d.map(a=>({t:a[0]/1000,l:a[1]})).sort((x,y)=>x.t-y.t);
+ if(ch)notes=ch.d.map(toN).sort((x,y)=>x.t-y.t);
+ testing=mode==3&&fromEd;fromEd=false;
+ if(!mode&&f){try{const a=JSON.parse(localStorage['nbc:'+f.name]);if(a.length)notes=a.map(toN)}catch(e){}}
  score=combo=maxC=hit=0;msg=ch&&Math.abs(ch.len-dur)>3?'Durasi lagu beda':'';
  fm=0;fmiss=0;fe=-99;paused=false;document.querySelectorAll('.fv').forEach(b=>b.hidden=rec);$('pause').textContent='⏸';$('hud').hidden=false;$('stop').hidden=true;playing=true;$('menu').hidden=true;$('home').hidden=true;
  if(f){const a=au;a.onended=end;setTimeout(()=>{if(au===a&&playing)a.play().catch(()=>{end();say('Lagu gagal diputar. Coba lagi.')})},2200)}
 }
 const now=()=>(au&&au.currentTime>0?au.currentTime:au?Math.min(0,ac.currentTime-t0):ac.currentTime-t0)-offset/1000;
 function judge(txt){msg=txt}
-function press(l){
+const toN=a=>({t:a[0]/1000,l:a[1],k:a[2]||0,d:(a[3]||0)/1000,e:a[4]??a[1]});
+const buzz=()=>navigator.vibrate&&navigator.vibrate(12);
+function miss(){combo=0;if(fm>=100){if(++fmiss>=15){fm=0;fmiss=0}}else fm=Math.max(0,fm-8);judge('MISS')}
+function reward(d,full){
+ const pt=d<.05?300:d<.1?200:100;combo++;maxC=Math.max(maxC,combo);if(full)hit++;
+ score+=pt*(now()<fe?2:1);if(now()>=fe)fm=Math.min(100,fm+4);judge(pt==300?'PERFECT':pt==200?'GREAT':'GOOD');buzz();
+}
+function finish(n,ok){n.done=true;n.held=null;if(!ok)return miss();hit++;combo++;maxC=Math.max(maxC,combo);score+=200*(now()<fe?2:1);judge('PERFECT');buzz()}
+function press(l,p){
  flash[l]=1;if(!playing||paused)return;
  const t=now();
- if(rec){if(t>=0){const last=made[made.length-1];made.push([last&&t*1000-last[0]<50?last[0]:Math.round(t*1000),l])}return}
- const n=notes.find(n=>!n.done&&n.l==l&&Math.abs(n.t-t)<.16);
+ if(rec){if(t>=0){const last=made[made.length-1],r=[last&&t*1000-last[0]<50?last[0]:Math.round(t*1000),l];made.push(r);if(p)p.r=r}return}
+ const n=notes.find(n=>!n.done&&!n.held&&n.l==l&&Math.abs(n.t-t)<.16);
  if(!n)return;
- n.done=true;if(now()>=fe)fm=Math.min(100,fm+4);hit++;combo++;maxC=Math.max(maxC,combo);
- const d=Math.abs(n.t-t),p=d<.05?300:d<.1?200:100;
- score+=p*(now()<fe?2:1);judge(p==300?'PERFECT':p==200?'GREAT':'GOOD');
- navigator.vibrate&&navigator.vibrate(12);
+ const d=Math.abs(n.t-t);
+ if(p&&n.k==3){p.flick=n;p.off=d;n.wait=true}
+ else if(p&&n.d>0){n.held=p;p.n=n;reward(d,false)}
+ else{n.done=true;reward(d,true)}
 }
+const ptr={},laneAt=x=>Math.max(0,Math.min(3,Math.floor((x/c.clientWidth-.14)/.18)));
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);const l=laneAt(e.offsetX),p=ptr[e.pointerId]={lane:l,y:e.offsetY};press(l,p)};
+c.onpointermove=e=>{
+ const p=ptr[e.pointerId];if(!p)return;p.lane=laneAt(e.offsetX);
+ if(p.y-e.offsetY>30){const n=p.flick;if(n&&!n.done&&!paused){n.done=true;reward(p.off,true)}p.flick=null;p.up=true}
+};
+c.onpointerup=c.onpointercancel=e=>{
+ const p=ptr[e.pointerId];if(!p)return;delete ptr[e.pointerId];
+ const r=p.r;
+ if(r&&rec){const d=Math.round(now()*1000-r[0]);if(p.up)r.push(3);else if(p.lane!=r[1])r.push(2,Math.max(200,d),p.lane);else if(d>300)r.push(1,d)}
+ const n=p.n;if(n&&n.held===p&&!paused)finish(n,now()>=n.t+n.d-.18&&(n.k!=2||p.lane==n.e));
+};
 function end(){
  if(!playing)return;
  const done=au?au.ended:now()>len;
@@ -218,10 +261,9 @@ function scene(W,H){
  for(let i=0;i<40;i++)O(i%3?'#ff9e8a':'#ffc9c0',(i*29%40)/200,(i*17%31)/110,.025+i%4*.008);
  x.fillStyle='#081c2b';x.fillRect(.055*W,.55*H,.012*W,.45*H);
  P('#ffd38a',.04,.55,.082,.55,.082,.66,.04,.66);P('#081c2b',.025,.56,.061,.49,.097,.56);
- P('#081c2bee',.45,.17,.55,.17,.91,1,.09,1);
- x.strokeStyle='#ffffff30';x.lineWidth=1;
- for(let i=0;i<5;i++){x.beginPath();x.moveTo(W*(.5+(i-2)*.05),H*.17);x.lineTo(W*(.5+(i-2)*.203),H);x.stroke()}
- for(const d of[-1,1])P('#ff9e8a',.5+d*.1,.17,.5+d*.104,.17,.5+d*.42,1,.5+d*.406,1);
+ const lx=(u,y)=>.5+(u-2)*(.05+.13*(y-.17)/.67);
+ P('#081c2bee',lx(0,.17),.17,lx(4,.17),.17,lx(4,1),1,lx(0,1),1);
+ for(let i=0;i<=4;i++){const w=i%4?.001:.003;P(i%4?'#ffffff40':'#ff9e8a',lx(i,.17)-w,.17,lx(i,.17)+w,.17,lx(i,1)+w,1,lx(i,1)-w,1)}
  return b;
 }
 function draw(){
@@ -245,15 +287,19 @@ function draw(){
   if(!paused)flash[l]*=.86;
  }
  let prev;
+ const yAt=at=>top+(hy-top)*Math.max(0,1-(at-t)/1.8);
  for(const n of notes){
-  const k=1-(n.t-t)/1.8;
-  if(k<0)break;
+  if(1-(n.t-t)/1.8<0)break;
   if(n.done)continue;
-  if(n.t-t<-.16){n.done=true;combo=0;if(fm>=100){if(++fmiss>=15){fm=0;fmiss=0}}else fm=Math.max(0,fm-8);judge('MISS');continue}
-  const y=top+(hy-top)*k,x=X(n.l+.5,y),w=lw(y)*.82,h=H*(.025+.04*k);
-  if(prev&&prev.t==n.t){const a=X(prev.l+.5,y);g.fillStyle='#fff';g.fillRect(Math.min(a,x),y-2,Math.abs(x-a),4)}
+  if(n.held){if(!paused&&t>=n.t+n.d){finish(n,n.k!=2||n.held.lane==n.e);continue}}
+  else if(n.t-t<(n.wait?-.35:-.16)){n.done=true;miss();continue}
+  const y=n.held?hy:yAt(n.t),x=X(n.l+.5,y),w=lw(y)*.82,h=H*(.025+.04*(y-top)/(hy-top));
+  if(n.d>0){const y2=yAt(n.t+n.d),x2=X(n.e+.5,y2),a=lw(y)*.3,b=lw(y2)*.3;g.fillStyle=col[n.l]+'99';g.beginPath();g.moveTo(x-a,y);g.lineTo(x+a,y);g.lineTo(x2+b,y2);g.lineTo(x2-b,y2);g.fill();pill(x2,y2,b*2.4,h*.6,col[n.e],'#fff')}
+  if(prev&&prev.t==n.t){const q=X(prev.l+.5,y);g.fillStyle='#fff';g.fillRect(Math.min(q,x),y-2,Math.abs(x-q),4)}
   prev=n;
   pill(x,y,w,h,col[n.l],'#fff');pill(x,y-h*.15,w*.7,h*.2,'#ffffffaa');
+  if(n.k==3)text('▲',x,y-h*.7,h*1.4);
+  if(n.k==2)text(n.e>n.l?'»':'«',x,y+h*.4,h*1.5,'#0b2545');
  }
  pill(W*.17,H*.09,W*.17,H*.12,'#0d2b3e',  '#ff9e8a');
  text('SKOR',W*.17,H*.07,H*.03,'#ffd9cf');text(score,W*.17,H*.135,H*.055);
@@ -265,7 +311,6 @@ function draw(){
  g.globalAlpha=1;
  if(!au&&t>len+1)end();
 }
-c.onpointerdown=e=>press(Math.max(0,Math.min(3,Math.floor((e.offsetX/c.clientWidth-.14)/.18))));
 onkeydown=e=>{const l='dfjk'.indexOf(e.key.toLowerCase());if(l>=0&&!e.repeat)press(l)};
 let day={d:new Date().toDateString(),n:0};
 try{const o=JSON.parse(localStorage.srd);if(o.d==day.d)day=o}catch(e){}
@@ -289,8 +334,12 @@ function result(done){
  const acc=Math.round(hit/(notes.length||1)*100),coin=done&&hit?Math.floor(score/500)+10:0;
  shop.c+=coin;wear();
  const rank=acc>=95?'S':acc>=85?'A':acc>=70?'B':acc>=50?'C':'D';
- card(done?'LAGU SELESAI · '+rank:'FAILED',[face(),`Berhasil ${acc}% (${hit}/${notes.length} not)`,`Poin ${score} · Combo maks ${maxC} · Rekor ${best}`,done?`+${coin} 🪙 (total ${shop.c})`:'Lagu dihentikan, tidak dapat koin.'],
-  [['↻ Main lagi',()=>start(last)],['Pilih lagu',close],['🛍 Toko',store]]);
+ const d=document.createElement('div');d.className='res';
+ d.innerHTML=`<div class="rank ${done?'':'no'}"><i>🌿</i><b>${done?rank:'✕'}</b><i>🌿</i><p>${done?'LAGU SELESAI':'FAILED'}</p><span>${face()}</span></div>
+ <div><dl><dt>Skor</dt><dd>${score}</dd><dt>Combo maks</dt><dd>${maxC}</dd><dt>Akurasi</dt><dd>${acc}%</dd><dt>Not kena</dt><dd>${hit}/${notes.length}</dd><dt>Rekor</dt><dd>${best}</dd></dl>
+ <p>Hadiah: 🪙 +${coin} (total ${shop.c})</p><button>⌂ Menu</button><button class="go">↻ Ulangi</button><button>${testing?'✏️ Editor':'🛍 Toko'}</button></div>`;
+ const b=d.querySelectorAll('button');b[0].onclick=close;b[1].onclick=()=>start(last);b[2].onclick=testing?()=>{$('card').hidden=true;openEditor()}:store;
+ $('card').replaceChildren(d);$('card').hidden=false;
 }
 function store(){
  card('TOKO',[face()+'  ·  '+shop.c+' 🪙'],[...items.map(([id,type,ic,nm,price])=>[`${ic} ${nm} ${shop[type]==id?'✓':shop.own.includes(id)?'Pakai':price+' 🪙'}`,()=>{
@@ -300,6 +349,101 @@ function store(){
  }]),['Tutup',close]]);
 }
 wear();
+let testing=false,fromEd=false,E=null;
+const ec=$('ec'),eg=ec.getContext('2d');
+async function openEditor(){
+ if(!sel.f)return say('Pilih lagu dari hasil scan dulu.');
+ quiet();$('ed').hidden=false;$('menu').hidden=true;
+ if(!E||E.x!==sel){
+  let n=[];try{n=JSON.parse(localStorage['nbc:'+sel.f.name])||[]}catch(e){}
+  E={x:sel,n,pos:0,z:140,undo:[],snap:false,au:null,wave:null,bpm:bpms[key(sel)]||sel.bpm||100};
+ }
+ const o=E;$('en').textContent=o.x.t;info2('Memuat...');
+ const c=new AudioContext();o.au=await openAudio(o.x.f,c);c.close();
+ if(E!==o||$('ed').hidden)return;
+ info2(o.au?'Ketuk: tambah/hapus. Geser: pindah waktu.':'Lagu gagal dibuka.');drawEd();
+}
+function info2(v){$('ei').textContent=v}
+async function detect(){
+ const o=E;info2('Menganalisis ketukan...');
+ try{
+  const oc=new OfflineAudioContext(1,1,11025);
+  let buf;try{buf=await oc.decodeAudioData(await o.x.f.arrayBuffer())}catch(e){buf=await oc.decodeAudioData(await (await cleanFlac(o.x.f)).arrayBuffer())}
+  const d=buf.getChannelData(0),hop=128,sr=buf.sampleRate,N=d.length/hop|0,fl=new Float32Array(N),z=new Float32Array(N);
+  o.wave=new Float32Array(N);let prev=0;
+  for(let i=0;i<N;i++){let a=0,h=0;for(let k=i*hop+1;k<(i+1)*hop;k++){a+=d[k]*d[k];h+=(d[k]-d[k-1])**2;if(d[k]*d[k-1]<0)z[i]++}
+   o.wave[i]=Math.sqrt(a/hop);const v=Math.log(1+100*o.wave[i])+Math.log(1+200*Math.sqrt(h/hop));fl[i]=Math.max(0,v-prev);prev=v}
+  const gap=[.45,.3,.19,.13][diff],found=[];let sum=0,last=-9;
+  for(let i=0;i<Math.min(N,43);i++)sum+=fl[i];
+  for(let i=1;i<N-1;i++){
+   sum+=(fl[i+43]||0)-(fl[i-44]||0);const t=i*hop/sr;
+   if(fl[i]>sum/87*1.8+.12&&fl[i]>=fl[i-1]&&fl[i]>fl[i+1]&&t-last>=gap){found.push([Math.round(t*1000),z[i]+z[i+1],fl[i],i]);last=t}
+  }
+  const q=found.map(v=>v[1]).sort((a,b)=>a-b),cut=[.25,.5,.75].map(p=>q[p*q.length|0]);
+  let l1=-1,l2=-1;
+  o.undo.push(o.n);o.n=found.map(([t,v])=>{let l=cut.filter(c=>v>c).length;if(l==l1&&l==l2)l=(l+1)%4;l2=l1;l1=l;return[t,l]});
+  const big=found.map(v=>v[2]).sort((a,b)=>a-b)[found.length*.93|0];let holds=0;
+  if(diff)o.n.forEach((r,i)=>{
+   const j=found[i][3],space=((o.n[i+1]?.[0]??r[0]+2000)-r[0])/1000;let e=0;for(let k=j;k<j+43;k++)e+=o.wave[k]||0;
+   if(space>.7&&e/43>o.wave[j]*.55){const len=Math.round(Math.min(1.5,space-.25)*1000);if(holds++%2)r.push(2,len,r[1]<3?r[1]+1:2);else r.push(1,len)}
+   else if(found[i][2]>=big)r.push(3);
+  });
+  let bl=0,bs=0;for(let L=Math.round(sr/hop/3);L<=sr/hop*60/70;L++){let v=0;for(let i=L;i<N;i++)v+=fl[i]*fl[i-L];if(v>bs){bs=v;bl=L}}
+  if(bl){o.bpm=Math.round(60*sr/hop/bl);bpms[key(o.x)]=o.bpm;keep()}
+  info2(`${o.n.length} not · perkiraan ${o.bpm} BPM. Cek lewat ▶`);
+ }catch(e){info2('Analisis gagal. Coba MP3 atau FLAC 16-bit.')}
+}
+function drawEd(){
+ if($('ed').hidden||!E)return;requestAnimationFrame(drawEd);
+ const W=ec.clientWidth,H=ec.clientHeight;if(ec.width!=W||ec.height!=H){ec.width=W;ec.height=H}
+ if(E.au&&!E.au.paused)E.pos=E.au.currentTime;
+ const left=E.pos-W*.3/E.z,top=H*.3,lh=(H-top)/4,X=t=>(t-left)*E.z;
+ const box=(x,y,w,h,f)=>{eg.fillStyle=f;eg.fillRect(x,y,w,h)};
+ box(0,0,W,H,'#081c2b');
+ if(E.wave)for(let x=0;x<W;x+=3){const v=E.wave[(left+x/E.z)*11025/128|0]||0;box(x,top/2-v*top,2,v*top*2+1,'#4fe0d0')}
+ for(let l=0;l<4;l++)box(0,top+l*lh+1,W,lh-2,'#12324a');
+ const step=60/E.bpm;for(let t=Math.max(0,Math.floor(left/step))*step;X(t)<W;t+=step)box(X(t),top,1,H-top,'#ffffff30');
+ for(const[ms,l,k=0,d=0,e=l]of drag&&drag.make?[...E.n,drag.make]:E.n){
+  const x=X(ms/1000),x2=X((ms+d)/1000),y=top+l*lh+lh*.5,y2=top+e*lh+lh*.5;if(x2<-20||x>W+20)continue;
+  if(d){eg.strokeStyle=col[l]+'99';eg.lineWidth=lh*.3;eg.beginPath();eg.moveTo(x,y);eg.lineTo(x2,y2);eg.stroke();box(x2-3,y2-lh*.25,6,lh*.5,col[e])}
+  box(x-7,y-lh*.3,14,lh*.6,col[l]);if(k){eg.fillStyle='#081c2b';eg.fillText('?HSF'[k],x-3,y+4)}
+ }
+ box(W*.3,0,2,H,'#fff');eg.fillStyle='#fff';eg.fillText(mmss(E.pos)+'.'+(E.pos*10%10|0),W*.3+6,12);
+}
+let drag=null,tool=0;
+document.querySelectorAll('.tl').forEach((b,i,all)=>b.onclick=()=>{tool=i;all.forEach((o,j)=>o.classList.toggle('on',i==j));info2(['Ketuk untuk tambah not.','Tarik ke kanan untuk panjang hold.','Tarik ke kanan lalu ke jalur tujuan.','Ketuk untuk tambah flick.'][i]+' Geser gelombang untuk pindah.')});
+const laneEd=y=>Math.floor((y-ec.height*.3)/(ec.height*.175));
+const timeEd=x=>{let t=E.pos+(x-ec.width*.3)/E.z;if(E.snap){const q=15/E.bpm;t=Math.round(t/q)*q}return Math.max(0,Math.round(t*1000))};
+const noteAt=(x,l)=>{const ms=(E.pos+(x-ec.width*.3)/E.z)*1000,m=16000/E.z;return E.n.findIndex(v=>v[1]==l&&ms>v[0]-m&&ms<v[0]+(v[3]||0)+m)};
+ec.onpointerdown=e=>{const l=laneEd(e.offsetY);drag={x:e.offsetX,l,pos:E.pos,moved:false,draw:(tool==1||tool==2)&&l>=0&&l<4&&noteAt(e.offsetX,l)<0};ec.setPointerCapture(e.pointerId)};
+ec.onpointermove=e=>{
+ if(!drag)return;const dx=e.offsetX-drag.x;if(Math.abs(dx)>8)drag.moved=true;if(!drag.moved)return;
+ if(drag.draw){const a=timeEd(drag.x),len=Math.max(200,timeEd(e.offsetX)-a);drag.make=tool==1?[a,drag.l,1,len]:[a,drag.l,2,len,Math.max(0,Math.min(3,laneEd(e.offsetY)))]}
+ else{stopEd();E.pos=Math.max(0,drag.pos-dx/E.z);if(E.au)E.au.currentTime=E.pos}
+};
+ec.onpointercancel=()=>drag=null;
+ec.onpointerup=()=>{
+ const d=drag;drag=null;if(!d||d.l<0||d.l>3||(d.moved&&!d.draw))return;
+ const i=d.moved?-1:noteAt(d.x,d.l);
+ E.undo.push(E.n);
+ if(i>=0){E.n=E.n.filter((v,k)=>k!=i);return}
+ let r=d.make;
+ if(!r){const a=timeEd(d.x),len=Math.round(60000/E.bpm);r=tool==0?[a,d.l]:tool==1?[a,d.l,1,len]:tool==2?[a,d.l,2,len,d.l<3?d.l+1:2]:[a,d.l,3]}
+ E.n=[...E.n,r].sort((a,b)=>a[0]-b[0]);
+};
+const stopEd=()=>{E&&E.au&&E.au.pause();$('ep').textContent='▶'};
+const saveEd=()=>{try{localStorage['nbc:'+E.x.f.name]=JSON.stringify(E.n);info2('Tersimpan. Tombol Main memakai beatmap ini.')}catch(e){info2('Gagal menyimpan.')}
+ $('code').value='NB1.'+btoa(unescape(encodeURIComponent(JSON.stringify({n:E.x.f.name,s:0,len:Math.round(E.au?E.au.duration:E.x.d||0),d:E.n}))))};
+$('edit').onclick=openEditor;
+$('ep').onclick=()=>{if(!E.au)return;if(E.au.paused){E.au.currentTime=E.pos;E.au.play();$('ep').textContent='⏸'}else stopEd()};
+$('ea').onclick=detect;
+$('eu').onclick=()=>{if(E.undo.length)E.n=E.undo.pop()};
+$('ez').onclick=()=>E.z=Math.max(60,E.z/1.4);$('eZ').onclick=()=>E.z=Math.min(400,E.z*1.4);
+$('es').onclick=()=>{E.snap=!E.snap;$('es').textContent='Snap: '+(E.snap?'1/4':'mati')};
+$('ev').onclick=saveEd;
+$('et').onclick=()=>{if(!E.n.length)return info2('Belum ada not.');stopEd();saveEd();sel=E.x;fromEd=true;$('ed').hidden=true;start(3)};
+$('ex').onclick=()=>{stopEd();$('ed').hidden=true;$('menu').hidden=false};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopEd()});
 const stats=()=>{$('u').textContent=face()+' '+shop.c+' 🪙 · Toko';$('hb').textContent=best;$('hm').textContent=Math.min(3,day.n);$('hp').value=day.n};
 stats();
 $('stop').onclick=end;
@@ -376,7 +520,8 @@ $('copy').onclick=()=>{$('code').select();navigator.clipboard?.writeText($('code
 document.querySelectorAll('button[data-l]').forEach(b=>b.onclick=()=>start(+b.dataset.l));
 function setPause(v){
  if(!playing||now()<0)return;
- paused=v;$('pause').textContent=v?'▶':'⏸';$('stop').hidden=!v;
+ paused=v;if(v)for(const n of notes)if(n.held){n.held=null;n.done=true}
+ $('pause').textContent=v?'▶':'⏸';$('stop').hidden=!v;
  if(v){ac.suspend();au&&au.pause()}else{ac.resume();au&&au.play().catch(()=>setPause(true))}
 }
 $('pause').onclick=()=>setPause(!paused);
