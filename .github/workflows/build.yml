@@ -16,11 +16,11 @@ jobs:
           mkdir www && cp neon-beat.html www/index.html
           npm init -y
           npm i @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7
-          npx cap init "Neon Beat" com.neon.beat --web-dir www
           npm i @spotify/basic-pitch@1.0.1 esbuild@0.24.0
-echo "import * as B from '@spotify/basic-pitch'; window.BP=B;" > bp.mjs
-npx esbuild bp.mjs --bundle --minify --platform=browser --format=iife --outfile=www/bp.js
-cp -r node_modules/@spotify/basic-pitch/model www/model
+          echo "import * as B from '@spotify/basic-pitch'; window.BP=B;" > bp.mjs
+          npx esbuild bp.mjs --bundle --minify --platform=browser --format=iife --outfile=www/bp.js
+          cp -r node_modules/@spotify/basic-pitch/model www/model
+          npx cap init "Neon Beat" com.neon.beat --web-dir www
           npx cap add android
           sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
           F=$(find android/app/src/main/java -name MainActivity.java)
