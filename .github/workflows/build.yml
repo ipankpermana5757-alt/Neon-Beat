@@ -17,7 +17,7 @@ jobs:
           npm init -y
           npm i @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7
           npm i @spotify/basic-pitch@1.0.1 esbuild@0.24.0
-          echo "import * as B from '@spotify/basic-pitch'; window.BP=B;" > bp.mjs
+          echo "import * as B from '@spotify/basic-pitch'; import * as T from '@tensorflow/tfjs'; window.BP=B; window.TF=T;" > bp.mjs
           npx esbuild bp.mjs --bundle --minify --platform=browser --format=iife --outfile=www/bp.js
           cp -r node_modules/@spotify/basic-pitch/model www/model
           npx cap init "Neon Beat" com.neon.beat --web-dir www
