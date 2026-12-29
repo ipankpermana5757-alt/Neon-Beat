@@ -601,12 +601,26 @@ function smartCore(x,diff){
  }
  const q=picked.map(p=>p.m).sort((a,b)=>a-b),cut=[.25,.5,.75].map(k=>q[k*q.length|0]);
  const sec=t=>(t*H+N/2)/sr;
- const notes=picked.map((p,i)=>{
-  const r=[Math.max(0,Math.round(sec(p.c)*1000)),3-cut.filter(c=>p.m>=c).length];
-  const gap=((picked[i+1]?.c??T)-p.c)/fps;
-  if(diff&&gap>.8){const k=Math.round(bin(p.m)),lv=t=>{const a=mags[t]||[];return Math.max(a[k-1]||0,a[k]||0,a[k+1]||0)};const ref=lv(p.at+4);let t=p.at+5;while(t<p.c+(gap-.25)*fps&&lv(t)>ref*.55)t++;const len=(t-p.c)/fps;if(len>=.55)r.push(1,Math.round(Math.min(len,2.5)*1000))}
-  return r;
- });
+ const lane=p=>3-cut.filter(c=>p.m>=c).length,near=[.7,.45,.3,.22][diff],notes=[];
+ let flicked=-9;
+ const lv=(p,t)=>{const a=mags[t]||[],k=Math.round(bin(p.m));return Math.max(a[k-1]||0,a[k]||0,a[k+1]||0)};
+ for(let i=0;i<picked.length;){
+  const p=picked[i];let j=i;
+  while(picked[j+1]&&(picked[j+1].c-picked[j].c)/fps<near&&(picked[j+1].c-p.c)/fps<=2.5)j++;
+  const last=picked[j],r=[Math.max(0,Math.round(sec(p.c)*1000)),lane(p)],span=(last.c-p.c)/fps;
+  const gap=((picked[j+1]?.c??T)-last.c)/fps;
+  if(j>i&&span>=.25){
+   let to=lane(last);
+   for(let k=j;to==r[1]&&k>i;k--)to=lane(picked[k]);
+   if(to==r[1])r.push(1,Math.round(span*1000));else r.push(2,Math.round(span*1000),to);
+  }else{
+   j=i;
+   const g=((picked[i+1]?.c??T)-p.c)/fps;
+   if(g>.8){const ref=lv(p,p.at+4);let t=p.at+5;while(t<p.c+(g-.25)*fps&&lv(p,t)>ref*.55)t++;const len=(t-p.c)/fps;if(len>=.55)r.push(1,Math.round(Math.min(len,2.5)*1000))}
+   if(r.length==2&&g>=.9&&sec(p.c)-flicked>4){let low=Infinity,ref=0;for(let t=p.at;t<p.at+9&&t<T;t++)ref=Math.max(ref,wave[t]);for(let t=p.at+9;t<p.at+30&&t<T;t++)low=Math.min(low,wave[t]);if(low<ref*.25){r.push(3);flicked=sec(p.c)}}
+  }
+  notes.push(r);i=j+1;
+ }
  const iv=beats.slice(1).map((b,i)=>b-beats[i]).sort((a,b)=>a-b)[(beats.length-1)>>1];
  return{notes,bpm:Math.round(60*fps/iv*10)/10,off:sec(beats[0]),wave};
 }
