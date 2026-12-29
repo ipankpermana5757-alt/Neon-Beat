@@ -166,7 +166,7 @@ section label{justify-content:center}
 <header><button id="back">←</button><h3>Song Library<small>Pilih tantanganmu</small></h3><input id="q" placeholder="🔍 Cari lagu / artis"><select id="sort"><option value="t">Urut: Judul</option><option value="a">Urut: Artis</option><option value="d">Urut: Durasi</option></select></header>
 <aside><button data-v="all">♫ Semua Lagu</button><button data-v="mine">★ Lagu Saya</button><button data-v="fav">♥ Favorit</button><button data-v="map">⤓ Beatmap</button><button data-v="tpl">✏️ Template</button><button data-v="set">⚙ Atur</button><small id="total"></small><label class="scan">⛶ Scan Musik<small>Cari lagu di HP</small><input id="file" type="file" multiple accept="audio/*,.flac,.m4a,.ogg,.opus" hidden></label></aside>
 <main><div id="list"></div><div id="pg"><button id="pp">‹ Sebelumnya</button><span id="pn"></span><button id="nx">Berikutnya ›</button></div>
-<div id="tpl" hidden><textarea id="code" placeholder="Tempel kode template di sini"></textarea><button data-l="3">▶ Main dari kode</button><button id="copy">Salin kode</button></div>
+<div id="tpl" hidden><textarea id="code" placeholder="Tempel kode template di sini"></textarea><button data-l="3">▶ Main dari kode</button><button id="copy">Salin kode</button><button id="onbt">📂 Buka file .nbt</button><button id="snbt">📤 Bagikan .nbt</button><input id="nbt" type="file" hidden></div>
 <div id="set" hidden><label>Kecepatan not <select id="o_sp"><option value="1">1x</option><option value="1.5">1.5x</option><option value="2">2x</option><option value="2.5">2.5x</option><option value="3">3x</option><option value="3.5">3.5x</option><option value="4">4x</option><option value="4.5">4.5x</option><option value="5">5x</option></select></label><label><input type="checkbox" id="o_long"> Not panjang (Hold)</label><label><input type="checkbox" id="o_slide"> Not geser (Slide)</label><label><input type="checkbox" id="o_rand"> Pola jalur acak</label><label><input type="checkbox" id="o_snd"> Suara ketukan</label><label>Kalibrasi delay: <span id="ov">0 ms</span><input id="off" type="range" min="-200" max="300" step="10" value="0"></label></div>
 <p id="res"></p></main>
 <section><div id="cover">🎵</div><b id="st"></b><small id="sa"></small><small id="sm"></small><label>BPM <input id="bpm" type="number" min="60" max="200"></label>
@@ -744,7 +744,31 @@ $('ea').onclick=detect;
 
 const seek=v=>{E.pos=Math.max(0,E.pos+v);if(E.au)E.au.currentTime=E.pos};
 $('eb').onclick=()=>seek(-5);$('ef').onclick=()=>seek(5);
-$('eex').onclick=()=>{if(!E.n.length)return info2('Belum ada not.');saveEd();navigator.clipboard?.writeText($('code').value).then(()=>info2('Kode beatmap disalin.'),()=>info2('Salin kodenya di Pustaka → Template.'))};
+async function shareNbt(report){
+ const ch=readChart();if(!ch)return report('Belum ada beatmap. Simpan dari editor dulu.');
+ const P=window.Capacitor?.Plugins,name=(ch.n.replace(/\.[^.]+$/,'').replace(/[^\p{L}\p{N} _-]+/gu,'').trim()||'beatmap')+'.nbt';
+ try{
+  if(!P?.Filesystem||!P?.Share)throw 0;
+  const f=await P.Filesystem.writeFile({path:name,data:$('code').value,directory:'CACHE',encoding:'utf8'});
+  await P.Share.share({title:name,files:[f.uri]});report(name+' siap dibagikan.');
+ }catch(e){
+  if(/cancel/i.test(e?.message))return report('Batal membagikan.');
+  report('Berbagi file butuh APK dengan build.yml terbaru.');
+ }
+}
+$('snbt').onclick=()=>shareNbt(say);
+$('onbt').onclick=()=>$('nbt').click();
+$('nbt').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ $('code').value=(await file.text()).trim();
+ const ch=readChart();if(!ch){$('code').value='';return say('File .nbt tidak valid.')}
+ if(ch.s)return say('Beatmap lagu bawaan dimuat. Tekan Main dari kode.');
+ const x=songs.find(v=>v.f&&v.f.name==ch.n)||(sel.f&&Math.abs((sel.d||0)-ch.len)<=3?sel:null);
+ if(!x)return say('Scan dulu lagunya: '+ch.n+', lalu buka .nbt ini lagi.');
+ try{localStorage['nbc:'+x.f.name]=localStorage['nbd:'+x.f.name]=JSON.stringify(ch.d)}catch(err){return say('Penyimpanan penuh.')}
+ E=null;pick(x);say('Beatmap terpasang untuk '+x.t+'. Tekan Main.');
+};
+$('eex').onclick=()=>{if(!E.n.length)return info2('Belum ada not.');saveEd();shareNbt(info2)};
 $('ecsv').onclick=()=>$('csv').click();
 $('csv').onchange=async e=>{
  const f=e.target.files[0];e.target.value='';if(!f||!E)return;
@@ -795,7 +819,7 @@ const keep=()=>{try{localStorage.srf=JSON.stringify(favs);localStorage.srb=JSON.
 const key=x=>x.f?x.f.name:'';
 const mmss=d=>d?Math.floor(d/60)+':'+String(Math.floor(d%60)).padStart(2,'0'):'--:--';
 const type=x=>x.f?x.f.name.split('.').pop().toUpperCase():'SYNTH';
-const meta=x=>`▮ ${x.f?bpms[key(x)]||x.bpm||100:120} BPM · ◷ ${x.f?mmss(x.d):'0:48'} · ${type(x)}`;
+const meta=x=>`▮ ${x.f?bpms[key(x)]||x.bpm||'…':120} BPM · ◷ ${x.f?mmss(x.d):'0:48'} · ${type(x)}`;
 const hasMap=x=>{try{return !!x.f&&!!localStorage['nbc:'+x.f.name]}catch(e){return false}};
 const el=(t,c,v)=>{const e=document.createElement(t);e.className=c;if(v!=null)e.textContent=v;return e};
 function row(x){
@@ -859,7 +883,25 @@ $('file').onchange=async e=>{
   songs.push(x);render();
  }
  say(n+' lagu ditambahkan.');
+ scanBpm();
 };
+let scanning=false;
+async function scanBpm(){
+ if(scanning)return;scanning=true;
+ const todo=()=>songs.filter(x=>x.f&&!x.tried&&!bpms[key(x)]&&!x.bpm);
+ let x;
+ while((x=todo()[0])){
+  while(playing||!$('ed').hidden)await new Promise(r=>setTimeout(r,2000));
+  x.tried=true;say(`Membaca BPM, sisa ${todo().length+1} lagu...`);
+  try{
+   const dc=new OfflineAudioContext(1,1,22050);
+   let buf;try{buf=await dc.decodeAudioData(await x.f.arrayBuffer())}catch(e){buf=await dc.decodeAudioData(await (await cleanFlac(x.f)).arrayBuffer())}
+   const d=buf.getChannelData(0),from=Math.min(30*22050,d.length/4|0),r=await smart(d.slice(from,from+45*22050),1);
+   if(r.bpm){bpms[key(x)]=Math.round(r.bpm);keep();render();if(sel===x){$('bpm').value=bpms[key(x)];$('sm').textContent=meta(x)}}
+  }catch(e){}
+ }
+ scanning=false;say('BPM semua lagu sudah terbaca.');
+}
 let pgn=0;
 $('pp').onclick=()=>{pgn--;render()};$('nx').onclick=()=>{pgn++;render()};
 $('q').oninput=$('sort').onchange=()=>{pgn=0;render()};
