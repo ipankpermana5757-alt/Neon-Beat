@@ -167,7 +167,7 @@ section label{justify-content:center}
 <aside><button data-v="all">♫ Semua Lagu</button><button data-v="mine">★ Lagu Saya</button><button data-v="fav">♥ Favorit</button><button data-v="map">⤓ Beatmap</button><button data-v="tpl">✏️ Template</button><button data-v="set">⚙ Atur</button><small id="total"></small><label class="scan">⛶ Scan Musik<small>Cari lagu di HP</small><input id="file" type="file" multiple accept="audio/*,.flac,.m4a,.ogg,.opus" hidden></label></aside>
 <main><div id="list"></div><div id="pg"><button id="pp">‹ Sebelumnya</button><span id="pn"></span><button id="nx">Berikutnya ›</button></div>
 <div id="tpl" hidden><textarea id="code" placeholder="Tempel kode template di sini"></textarea><button data-l="3">▶ Main dari kode</button><button id="copy">Salin kode</button><button id="onbt">📂 Buka file .nbt</button><button id="snbt">📤 Bagikan .nbt</button><input id="nbt" type="file" hidden></div>
-<div id="set" hidden><label>Kecepatan not <select id="o_sp"><option value="1">1x</option><option value="1.5">1.5x</option><option value="2">2x</option><option value="2.5">2.5x</option><option value="3">3x</option><option value="3.5">3.5x</option><option value="4">4x</option><option value="4.5">4.5x</option><option value="5">5x</option></select></label><label><input type="checkbox" id="o_long"> Not panjang (Hold)</label><label><input type="checkbox" id="o_slide"> Not geser (Slide)</label><label><input type="checkbox" id="o_rand"> Pola jalur acak</label><label><input type="checkbox" id="o_snd"> Suara ketukan</label><label>Kalibrasi delay: <span id="ov">0 ms</span><input id="off" type="range" min="-200" max="300" step="10" value="0"></label></div>
+<div id="set" hidden><button id="wipe">🗑 Hapus daftar lagu</button><label>Kecepatan not <select id="o_sp"><option value="1">1x</option><option value="1.5">1.5x</option><option value="2">2x</option><option value="2.5">2.5x</option><option value="3">3x</option><option value="3.5">3.5x</option><option value="4">4x</option><option value="4.5">4.5x</option><option value="5">5x</option></select></label><label><input type="checkbox" id="o_long"> Not panjang (Hold)</label><label><input type="checkbox" id="o_slide"> Not geser (Slide)</label><label><input type="checkbox" id="o_rand"> Pola jalur acak</label><label><input type="checkbox" id="o_snd"> Suara ketukan</label><label>Kalibrasi delay: <span id="ov">0 ms</span><input id="off" type="range" min="-200" max="300" step="10" value="0"></label></div>
 <p id="res"></p></main>
 <section><div id="cover">🎵</div><b id="st"></b><small id="sa"></small><small id="sm"></small><label>BPM <input id="bpm" type="number" min="60" max="200"></label>
 <div id="diff"><button>Easy</button><button>Normal</button><button>Hard</button><button>Expert</button></div>
@@ -187,6 +187,7 @@ function hiss(t,d,v){const s=ac.createBufferSource(),a=ac.createGain();s.buffer=
 const say=m=>$('res').textContent=m;
 function load(blob){return new Promise(r=>{const a=new Audio();a.preload='auto';const no=()=>{URL.revokeObjectURL(a.src);r(null)};a.onloadedmetadata=()=>r(a);a.onerror=no;setTimeout(()=>a.readyState||no(),8000);a.src=URL.createObjectURL(blob)})}
 async function cleanFlac(f){
+ if(f.nat)f=await f.blob();
  const u=new Uint8Array(await f.slice(0,2e7).arrayBuffer());
  let s=0;if(u[0]==73&&u[1]==68&&u[2]==51)s=10+(u[6]<<21|u[7]<<14|u[8]<<7|u[9]);
  if(String.fromCharCode(...u.subarray(s,s+4))!='fLaC')return;
@@ -200,6 +201,7 @@ function wav(b){
  return new Blob([v],{type:'audio/wav'});
 }
 async function openAudio(f,ctx){
+ if(f.nat){try{f=await f.blob()}catch(e){return null}}
  let a=await load(f);if(a)return a;
  const c=await cleanFlac(f).catch(()=>null);
  if(c&&(a=await load(c)))return a;
@@ -833,6 +835,7 @@ function row(x){
 }
 const info=x=>`${x.a} · ${type(x)} · ${x.f?mmss(x.d):'0:48'} · ${x.f?bpms[key(x)]||x.bpm||100:120} BPM`;
 async function tags(f){
+ if(f.nat){const r=await nat('art',{uri:f.nat});return r.data?{pic:Uint8Array.from(atob(r.data),c=>c.charCodeAt(0))}:{}}
  const o={},u=new Uint8Array(await f.slice(0,3e6).arrayBuffer());
  const be=(i,n)=>{let v=0;for(let k=0;k<n;k++)v=v*256+u[i+k];return v},str=(i,n)=>String.fromCharCode(...u.subarray(i,i+n)),ss=i=>u[i]<<21|u[i+1]<<14|u[i+2]<<7|u[i+3];
  let s=0;
@@ -881,10 +884,55 @@ $('file').onchange=async e=>{
   const x={f,t:o.t||parts.slice(-1)[0],a:o.a||(parts.length>1?parts[0]:'Artis tidak diketahui'),bpm:Math.round(+o.bpm)||0};
   x.d=await new Promise(r=>{const a=new Audio(),u=URL.createObjectURL(f),done=v=>{URL.revokeObjectURL(u);r(v)};a.onloadedmetadata=()=>done(a.duration);a.onerror=()=>done(0);setTimeout(done,4000,0);a.preload='metadata';a.src=u});
   songs.push(x);render();
+  try{await songStore('readwrite',s=>s.put({f:x.f,t:x.t,a:x.a,bpm:x.bpm,d:x.d},f.name+f.size))}catch(err){unsaved++}
  }
- say(n+' lagu ditambahkan.');
+ say(n+' lagu ditambahkan.'+(unsaved?' '+unsaved+' gagal disimpan (memori penuh?).':''));unsaved=0;
  scanBpm();
 };
+let unsaved=0;
+function songStore(mode,run){
+ return new Promise((ok,no)=>{
+  const open=indexedDB.open('nb',1);
+  open.onupgradeneeded=()=>open.result.createObjectStore('s');
+  open.onerror=()=>no(open.error);
+  open.onsuccess=()=>{const db=open.result,tx=db.transaction('s',mode),req=run(tx.objectStore('s'));tx.oncomplete=()=>{db.close();ok(req.result)};tx.onerror=tx.onabort=()=>{db.close();no(tx.error)}};
+ });
+}
+const NATIVE=!!window.Capacitor?.PluginHeaders?.some(h=>h.name=='Music');
+const nat=(method,opt)=>Capacitor.nativePromise('Music',method,opt||{});
+let lastBlob=null;
+function toSong(e){
+ const f={name:e.name,size:e.size,nat:e.uri};
+ f.blob=async()=>{
+  if(lastBlob?.uri!=e.uri){const r=await fetch(Capacitor.convertFileSrc(e.uri));if(!r.ok)throw new Error('File tidak terbaca');lastBlob={uri:e.uri,b:new File([await r.blob()],e.name)}}
+  return lastBlob.b;
+ };
+ f.arrayBuffer=async()=>(await f.blob()).arrayBuffer();
+ f.slice=(a,b)=>({arrayBuffer:async()=>(await f.blob()).slice(a,b).arrayBuffer()});
+ return{f,t:e.title||e.name,a:e.artist&&e.artist!='<unknown>'?e.artist:'Artis tidak diketahui',bpm:0,d:e.duration/1000};
+}
+if(NATIVE)document.querySelector('.scan').onclick=async ev=>{
+ ev.preventDefault();say('Membaca folder musik...');
+ try{
+  const list=(await nat('list')).songs;
+  songs=[songs[0],...list.map(toSong)];
+  try{localStorage.nbmus=JSON.stringify(list)}catch(e){}
+  songStore('readwrite',s=>s.clear()).catch(()=>{});
+  E=null;pgn=0;pick(songs[0]);say(list.length+' lagu ditemukan di HP.');scanBpm();
+ }catch(e){say('Gagal membaca musik: '+(e.message||e))}
+};
+async function loadSongs(){
+ if(NATIVE){
+  try{for(const e of JSON.parse(localStorage.nbmus||'[]'))songs.push(toSong(e))}catch(e){}
+  render();if(songs.length>1)scanBpm();return;
+ }
+ try{
+  navigator.storage?.persist?.();
+  for(const x of await songStore('readonly',s=>s.getAll()))if(!songs.some(v=>v.f&&v.f.name==x.f.name&&v.f.size==x.f.size))songs.push(x);
+  render();if(songs.length>1)scanBpm();
+ }catch(e){}
+}
+$('wipe').onclick=async()=>{try{await songStore('readwrite',s=>s.clear());localStorage.removeItem('nbmus');location.reload()}catch(e){say('Gagal menghapus daftar lagu.')}};
 let scanning=false;
 async function scanBpm(){
  if(scanning)return;scanning=true;
@@ -912,7 +960,7 @@ document.querySelectorAll('#diff button').forEach((b,i,all)=>{b.onclick=()=>{dif
 document.querySelectorAll('#home a[data-go]').forEach(a=>a.onclick=()=>{
  const go=a.dataset.go;if(go=='shop'||a.textContent=='Profil')return store();$('menu').hidden=false;show(go=='code'?'tpl':go=='off'?'set':'all');say(go=='rec'?'Skor terbaik: '+best:'');
 });
-show('all');pick(sel);
+show('all');pick(sel);loadSongs();
 $('copy').onclick=()=>{$('code').select();navigator.clipboard?.writeText($('code').value).then(()=>say('Kode disalin.'),()=>say('Salin manual dari kotak kode.'))};
 document.querySelectorAll('button[data-l]').forEach(b=>b.onclick=()=>start(+b.dataset.l));
 function setPause(v){
