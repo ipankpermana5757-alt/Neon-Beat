@@ -13,7 +13,8 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: |
-          mkdir www && cp neon-beat.html www/index.html && cp *.mp3 www/
+          mkdir www && cp neon-beat.html www/index.html
+          for f in *.mp3; do cp "$f" "www/${f// /_}"; done
           npm init -y
           npm i @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7 @capacitor/filesystem@7 @capacitor/share@7
           npx cap init "Neon Beat" com.neon.beat --web-dir www
