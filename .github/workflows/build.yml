@@ -13,7 +13,7 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: |
-          mkdir www && cp neon-beat.html www/index.html
+          mkdir www && cp neon-beat.html www/index.html && cp *.mp3 www/
           npm init -y
           npm i @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7 @capacitor/filesystem@7 @capacitor/share@7
           npx cap init "Neon Beat" com.neon.beat --web-dir www
@@ -100,7 +100,7 @@ jobs:
             }
 
             private void query(PluginCall call) {
-              String[] cols = { "_id", "_display_name", "title", "artist", "duration", "_size" };
+              String[] cols = { "_id", "_display_name", "title", "artist", "duration", "_size", "_data" };
               Uri base = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI;
               JSArray songs = new JSArray();
               try (Cursor c = getContext().getContentResolver().query(base, cols, "is_music != 0 AND duration > 30000", null, "title")) {
@@ -112,6 +112,7 @@ jobs:
                   o.put("artist", c.getString(3));
                   o.put("duration", c.getLong(4));
                   o.put("size", c.getLong(5));
+                  o.put("path", c.getString(6));
                   songs.put(o);
                 }
               }
