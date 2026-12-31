@@ -17,7 +17,7 @@ jobs:
           shopt -s nullglob
           for f in assets/music/*.mp3 *.mp3; do n="${f##*/}"; cp "$f" "www/${n// /_}"; done
           npm init -y
-          npm i @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7 @capacitor/filesystem@7 @capacitor/share@7
+          npm i @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7 @capacitor/filesystem@7 @capacitor/share@7 @capacitor/app@7
           npx cap init "Neon Beat" com.neon.beat --web-dir www
           npx cap add android
           M=android/app/src/main/AndroidManifest.xml
