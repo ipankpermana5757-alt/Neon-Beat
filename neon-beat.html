@@ -89,13 +89,6 @@ section label{width:auto;display:flex;align-items:center;gap:min(1cqw,1.78cqh);f
 @media (orientation:portrait){#card{width:100vh;width:100dvh;height:100vw;rotate:90deg}}
 #card h2{margin:min(2cqw,3.55cqh);font-size:min(5cqw,8.88cqh);color:#ff5ce1}
 #card button{width:auto;margin:min(.6cqw,1.07cqh);padding:min(1cqw,1.78cqh) min(2cqw,3.55cqh);font-size:min(1.8cqw,3.20cqh)}
-.res{display:grid;grid-template-columns:1fr 1.2fr;gap:min(2cqw,3.55cqh);padding:min(3cqw,5.33cqh);align-items:center}
-.rank b{font:900 min(17cqw,30.21cqh) NBI,Orbitron,sans-serif;color:#ff5ce1;text-shadow:min(.6cqw,1.07cqh) min(.6cqw,1.07cqh) #7b2fd0}
-.rank i{font-size:min(7cqw,12.44cqh);font-style:normal;display:inline-block}.rank i:first-child{scale:-1 1}
-.rank.no b{color:#ff6b8a}.rank p{margin:0;font:900 min(3cqw,5.33cqh) NBI,Orbitron,sans-serif}.rank span{font-size:min(5cqw,8.88cqh)}
-.res dl{display:grid;grid-template-columns:auto auto;gap:min(1cqw,1.78cqh);margin:0;text-align:left;font-size:min(2.4cqw,4.26cqh);background:#070420;border-radius:min(2cqw,3.55cqh);padding:min(2cqw,3.55cqh)}
-.res dd{margin:0;text-align:right;font-weight:900}
-#card .res button.go{background:#c43ce8}
 @media (orientation:portrait){#ed{width:100vh;width:100dvh;height:100vw;rotate:90deg}}
 #menu{grid-template-rows:11% minmax(0,1fr);min-height:0}
 #menu button,.scan,#menu select,#menu #q{font-size:min(2cqw,3.55cqh);padding:min(1.3cqw,2.31cqh) min(1.5cqw,2.67cqh)}
@@ -241,22 +234,12 @@ section label{justify-content:center}
 #menu.cfg .mset{display:block;position:absolute;left:17%;top:13%;height:112%;width:auto;max-width:none;translate:-50% 0;pointer-events:none}
 #menu.cfg main{grid-column:2/4;position:relative;z-index:1}
 #card.rm{padding:0!important;overflow:hidden}
-#card.rm .res{position:absolute;left:39%;right:2%;top:15cqh;bottom:2cqh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:1cqh;padding:1cqh 2cqw;background:#120a3af2;border:.5cqh solid #8f6bff;border-radius:4cqh}
-#card.rm .rank{display:flex;align-items:center;justify-content:center;gap:1.5cqw;line-height:1}
-#card.rm .rank b{font-size:22cqh}#card.rm .rank i{font-size:9cqh}
-#card.rm .rank p{margin:0;font-size:4.5cqh;text-align:left}#card.rm .rank span{display:none}
-#card.rm .res>div:last-child{width:100%;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.5cqh 1.5cqw}
-#card.rm .res dl{width:100%;box-sizing:border-box;grid-template-columns:auto auto auto auto;gap:1.5cqh 2cqw;padding:2cqh 2cqw;font-size:3.8cqh}
-#card.rm .res dd{margin-right:1cqw}
-#card.rm .res p{width:100%;margin:0;font-size:3.6cqh}
-#card.rm .res button{margin:0;padding:2cqh 2.5cqw;font-size:3.8cqh}
 #card .mas img,#menu.cfg .mset{will-change:transform;animation:melayang 3.2s ease-in-out infinite alternate}
 #card .rec{position:absolute;left:39%;right:2%;top:15cqh;bottom:2cqh;display:flex;flex-direction:column;gap:1.5cqh;box-sizing:border-box;padding:2cqh 1.6cqw;background:#120a3af2;border:.5cqh solid #8f6bff;border-radius:4cqh;text-align:left}
 #card .tabs{display:flex;gap:1cqw}#card .tabs button{flex:1;margin:0;padding:1.6cqh 0;font-size:3.6cqh}#card .tabs button.on{background:linear-gradient(90deg,#d43be8,#8a2be2)}
 .rbody{flex:1;min-height:0;overflow:auto;touch-action:none;font:600 3.4cqh NBI,system-ui,sans-serif}
 .rbody h4{margin:2.5cqh 0 1cqh;color:#35e0ff;font-size:3.8cqh}.rbody p{margin:.5cqh 0}
 .kvs{display:grid;grid-template-columns:1fr 1fr;gap:1cqh 1cqw}.kv{display:flex;justify-content:space-between;gap:1cqw;background:#241066;border-radius:1.5cqh;padding:1.2cqh 1.2cqw}
-.ranks{display:flex;justify-content:space-between}.ranks span{font:900 8cqh NBI,Orbitron,sans-serif;color:#ff5ce1;text-align:center}.ranks small{display:block;font:700 3.2cqh NBI,system-ui,sans-serif;color:#fff}
 .bar{display:flex;align-items:center;gap:1cqw;margin:.8cqh 0}.bar span{width:11cqw}.bar u{flex:1;height:2.2cqh;background:#241066;text-decoration:none}.bar i{display:block;height:100%;background:#35e0ff}.bar b{width:6cqw;text-align:right}
 .rbody .song{background:#241066;border-radius:1.5cqh;padding:1.2cqh 1.2cqw;margin-bottom:1cqh}.rbody .song p{font-size:3cqh;opacity:.9}
 .chart{display:flex;align-items:flex-end;gap:1cqw;height:24cqh;margin-bottom:2cqh}.chart i{flex:1;font:700 2.6cqh NBI,system-ui,sans-serif;text-align:center;background:linear-gradient(#35e0ff,#8a2be2);border-radius:1cqh 1cqh 0 0}
@@ -307,6 +290,19 @@ section label{justify-content:center}
 .dbox>div{flex:1;text-align:left}#dname{font:900 5cqh NBI,Orbitron,sans-serif;color:#35e0ff}#dtext{margin:2cqh 0;font:600 5.5cqh/1.35 NBI,system-ui,sans-serif}.dbox small{font:600 3cqh NBI,system-ui,sans-serif;opacity:.6}
 #dface{flex:none;width:26cqh;height:26cqh;border-radius:4cqh;border:.5cqh solid #35e0ff;display:grid;place-items:center;font:900 13cqh NBI,Orbitron,sans-serif;font-style:normal;background:#2a1070 center top/190% no-repeat}
 #dface[hidden],#dname[hidden]{display:none}#dface.aria{background:linear-gradient(135deg,#35e0ff,#8a2be2)}#dface.zero{background:linear-gradient(135deg,#1a0208,#a3102f);border-color:#ff4d6a}
+
+#card.rm .res{position:absolute;left:28%;right:1.5%;top:15cqh;bottom:2cqh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:1cqh 2cqw;background:#14063fb3;border-radius:3cqh;text-align:center;font-family:NBI,system-ui,sans-serif}
+.res h3{margin:0;font-size:5.4cqh;letter-spacing:.3cqw;text-transform:uppercase}.res h3 b{display:block;white-space:nowrap}.res h3 small{display:block;font:600 3cqh NBI,system-ui,sans-serif;text-transform:none;letter-spacing:0;color:#c9b8ff}
+.rbg{position:absolute;inset:0;background:center/cover}
+.res .state{margin:0;font:900 3.4cqh NBI,Orbitron,sans-serif;color:#35e0ff}.res .state.no{color:#ff6b8a}
+.res .grid4{width:100%;display:grid;grid-template-columns:repeat(4,1fr);border-top:.4cqh solid #ffffffaa;padding-top:1.5cqh}
+.res .grid4 div{display:flex;flex-direction:column;align-items:center;gap:.4cqh}
+.res .grid4 b{font:800 8cqh NBI,system-ui,sans-serif;line-height:1.1;height:9cqh}.res .grid4 span{font:900 4cqh NBI,system-ui,sans-serif}.res .grid4 small{font-size:2.8cqh;opacity:.8}
+.res .grid4.sm{border-bottom:.4cqh solid #ffffffaa;padding-bottom:1cqh}.res .sm b{font-size:4.2cqh;height:auto;font-style:italic}.res .sm span{font-size:3.4cqh}
+.res .hex{display:grid;place-items:center;width:9cqh;height:9cqh;font-size:6cqh;font-style:normal;color:#5a1fb0;background:#fff;clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%)}.res .hex.no{color:#d01f4a}
+.res .coin{margin:0;font-size:3.4cqh}.res .acts{display:flex;gap:1.5cqw}
+#card.rm .res button{margin:0;padding:2cqh 2.5cqw;font-size:3.8cqh}#card .res button.go{background:#c43ce8}
+#card .res~.mas{width:30%}#card .res~.mas img{left:42%}
 </style>
 </head>
 <body>
@@ -318,7 +314,7 @@ section label{justify-content:center}
 <div class="ui"><button id="oshop">👤 🛒 Toko</button><button id="oset" aria-label="Pengaturan">⚙</button><small>Version 1.0.0</small><small>♫ NEON BEAT</small></div></div>
 <div id="npw"><div id="np" hidden><div class="box2"><i>♫</i><span><small>NOW PLAYING</small><b id="npt"></b></span><button id="npp" aria-label="Sebelumnya">⏮</button><button id="nps" aria-label="Jeda">⏸</button><button id="npn" aria-label="Berikutnya">⏭</button></div><button id="npc" aria-label="Buka tutup pemutar">▲</button></div></div><div id="ddl" hidden><div></div></div>
 <div id="load" hidden><img alt="Neon"><div class="tx"><small>MEMUAT LAGU</small><b></b></div><p id="lmsg"></p><u><i></i></u></div>
-<audio id="sfx" preload="auto" src="assets/audio/failed.mp3"></audio>
+<audio id="win" preload="auto" src="assets/audio/victory.mp3"></audio><audio id="sfx" preload="auto" src="assets/audio/failed.mp3"></audio>
 <div id="dlg" hidden><button id="dskip">Lewati ⏭</button><div class="dbox"><i id="dface"></i><div><b id="dname"></b><p id="dtext"></p><small>Ketuk untuk lanjut ▾</small></div></div></div>
 <div id="card" hidden></div>
 <div id="ed" hidden><header><button id="ex" class="">←</button><h3>Beatmap Editor<small id="ei"></small></h3><button id="ecsv" class="" hidden>📄 Impor MIDI</button><button id="eex" class="hot">⇪ Export</button><input id="csv" type="file" accept=".mid,.midi,.csv,audio/midi,audio/x-midi,text/csv,text/comma-separated-values" hidden></header><div class="row"><div class="pn song"><i id="ecv">🎵</i><span><b id="en"></b><small id="emeta"></small></span></div><div class="pn"><button id="es" class="">Snap: mati</button><button id="ek" class="">Tempo 1x</button></div><div class="pn"><button id="ebt" class="">👆 Tap BPM</button><button id="eb1" class="">Ketukan 1</button><button id="egm" class="">−10ms</button><button id="egp" class="">+10ms</button></div></div><div class="pn left"><button class="tl on" aria-label="Tap">♪</button><button class="tl" aria-label="Hold">▬</button><button class="tl" aria-label="Slide">»</button><button class="tl" aria-label="Flick">▲</button><button id="ebk" aria-label="Blok">⬚</button><button id="ecp" aria-label="Salin">⧉</button><button id="eps" aria-label="Tempel">📋</button><button id="edl" aria-label="Hapus blok">✂</button><button id="eu" class="">↶</button><button id="er" class="">↷</button></div><canvas id="ec"></canvas><div class="pn right"><button id="elv" class="">Level</button><button id="evo" class="">Sumber: Pintar</button><button id="ea" class="hot">✨ Deteksi otomatis</button><button id="eai" hidden>🤖 Tes AI 30 dtk</button><button id="efix" class="">🧲 Rapikan</button><button id="ecl" class="">🗑 Hapus semua</button></div><footer><button id="ez" class="">🔍−</button><button id="eZ" class="">🔍+</button><b id="etm">0:00</b><button id="eb" class="">⏮</button><button id="ep" class="hot">▶</button><button id="ef" class="">⏭</button><button id="et" class="">🎮 Test Play</button><button id="ev" class="hot">💾 Simpan</button></footer></div>
@@ -328,7 +324,7 @@ section label{justify-content:center}
 <aside><button data-v="all">♫ Semua Lagu</button><button data-v="mine">★ Lagu Saya</button><button data-v="fav">♥ Favorit</button><button data-v="map">⤓ Beatmap</button><button data-v="tpl">✏ Template</button><button data-v="set">⚙ Atur</button><small id="total"></small><label class="scan">⛶ Scan Musik<small>Cari lagu di HP</small><input id="file" type="file" multiple accept="audio/*,.flac,.m4a,.ogg,.opus" hidden></label></aside>
 <main><div id="list"></div><div id="pg"><button id="pp">‹ Sebelumnya</button><span id="pn"></span><button id="nx">Berikutnya ›</button></div>
 <div id="tpl" hidden><textarea id="code" placeholder="Tempel kode template di sini"></textarea><button data-l="3">▶ Main dari kode</button><button id="copy">Salin kode</button><button id="onbt">📂 Buka file .nbt</button><button id="snbt">📤 Bagikan .nbt</button><input id="nbt" type="file" hidden></div>
-<div id="set" hidden><button id="pdir">📁 Pilih folder musik</button><button id="wipe">🗑 Hapus daftar lagu</button><label>Kecepatan not <select id="o_sp"><option value="1">1x</option><option value="1.5">1.5x</option><option value="2">2x</option><option value="2.5">2.5x</option><option value="3">3x</option><option value="3.5">3.5x</option><option value="4">4x</option><option value="4.5">4.5x</option><option value="5">5x</option></select></label><label>Bahasa <select id="o_lang"><option value="id">Indonesia</option><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option></select></label><label>Musik menu <select id="o_pm"><option value="next">Lanjut ke lagu berikutnya</option><option value="one">Ulang 1 lagu</option></select></label><label><input type="checkbox" id="o_tc"> Warna sesuai jenis not</label><label><input type="checkbox" id="o_bgm"> Nyalakan musik menu</label><label><input type="checkbox" id="o_long"> Not panjang (Hold)</label><label><input type="checkbox" id="o_slide"> Not geser (Slide)</label><label><input type="checkbox" id="o_rand"> Pola jalur acak</label><label><input type="checkbox" id="o_snd"> Suara ketukan</label><label>Kalibrasi delay: <span id="ov">0 ms</span><input id="off" type="range" min="-200" max="300" step="10" value="0"></label></div>
+<div id="set" hidden><button id="pdir">📁 Pilih folder musik</button><button id="wipe">🗑 Hapus daftar lagu</button><label>Kecepatan not <select id="o_sp"><option value="1">1x</option><option value="1.5">1.5x</option><option value="2">2x</option><option value="2.5">2.5x</option><option value="3">3x</option><option value="3.5">3.5x</option><option value="4">4x</option><option value="4.5">4.5x</option><option value="5">5x</option></select></label><label>Bahasa <select id="o_lang"><option value="id">Indonesia</option><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option></select></label><label>Musik menu <select id="o_pm"><option value="next">Lanjut ke lagu berikutnya</option><option value="one">Ulang 1 lagu</option></select></label><label>Volume menu <input type="range" id="o_vm" min="0" max="100" step="5"></label><label>Volume lagu <input type="range" id="o_vg" min="0" max="100" step="5"></label><label>Volume efek <input type="range" id="o_vs" min="0" max="100" step="5"></label><label><input type="checkbox" id="o_tc"> Warna sesuai jenis not</label><label><input type="checkbox" id="o_bgm"> Nyalakan musik menu</label><label><input type="checkbox" id="o_long"> Not panjang (Hold)</label><label><input type="checkbox" id="o_slide"> Not geser (Slide)</label><label><input type="checkbox" id="o_rand"> Pola jalur acak</label><label><input type="checkbox" id="o_snd"> Suara ketukan</label><label>Kalibrasi delay: <span id="ov">0 ms</span><input id="off" type="range" min="-200" max="300" step="10" value="0"></label></div>
 <p id="res"></p></main><img class="mas mset" alt="Neon">
 <section><div id="cover">🎵</div><b id="st"></b><small id="sa"></small><small id="sm"></small><label>BPM <input id="bpm" type="number" min="60" max="200"></label>
 <div id="diff"><button>Easy</button><button>Normal</button><button>Hard</button><button>Expert</button></div>
@@ -389,7 +385,7 @@ function readChart(){
 function quiet(){if(au){au.pause();URL.revokeObjectURL(au.src);au=null}if(ac){ac.close();ac=null}}
 let busy=false;
 async function start(mode){
- $('sfx').pause();
+ $('sfx').pause();$('win').pause();
  last=mode;$('card').hidden=true;
  if(busy)return;busy=true;showLoad(mode);if(mode!=2)await new Promise(r=>setTimeout(r,900));try{await begin(mode)}catch(e){playing=false;c.style.translate='';quiet();$('menu').hidden=false;$('hud').hidden=true;say('Gagal memulai: '+String(e&&e.message||e).slice(0,90))}finally{busy=false;$('load').hidden=true}
 }
@@ -433,10 +429,10 @@ async function begin(mode){
  if(story&&story.i==4&&f&&f.map){const third=dur/3*1000;auto=[...f.map[1].filter(v=>v[0]<third),...f.map[2].filter(v=>v[0]>=third)];notes=auto.map(toN)}
  if(!mode&&f&&!story){try{const a=JSON.parse(localStorage['nbc:'+f.name]);if(a.length){notes=a.map(toN);auto=null}}catch(e){}}
  if(auto&&auto.length)notes=auto.map(toN);
- if(!mode){const m=[0,1,2,3];if(opt.rand)m.sort(()=>Math.random()-.5);for(const n of notes){if((n.k==1&&!opt.long)||(n.k==2&&!opt.slide)){n.k=0;n.d=0;n.e=n.l}n.l=m[n.l];n.e=m[n.e];if(n.k==2)n.e=n.l+Math.sign(n.e-n.l)}}
+ if(!mode){const m=[0,1,2,3];if(opt.rand&&Math.random()<.5)m.reverse();for(const n of notes){if((n.k==1&&!opt.long)||(n.k==2&&!opt.slide)){n.k=0;n.d=0;n.e=n.l;n.p=null}if(n.p)n.p=n.p.map(v=>m[v]);n.l=m[n.l];n.e=m[n.e];if(n.k==2)n.e=n.l+Math.sign(n.e-n.l)}}
  score=combo=maxC=hit=0;jc={};streak=shakeAt=0;msg=ch&&Math.abs(ch.len-dur)>3?'Durasi lagu beda':'';
  fm=0;fmiss=0;fe=-99;paused=false;$('pm').hidden=true;$('tapgo').hidden=true;document.querySelectorAll('.fv').forEach(b=>b.hidden=rec);$('pause').textContent='⏸';$('hud').hidden=false;$('stop').hidden=true;playing=true;$('open').hidden=true;$('menu').hidden=true;$('home').hidden=true;
- if(f){const a=au;a.onended=end;setTimeout(()=>{if(au===a&&playing)a.play().catch(()=>needTap(a))},2200)}
+ if(f){const a=au;a.volume=opt.vg/100;a.onended=end;setTimeout(()=>{if(au===a&&playing)a.play().catch(()=>needTap(a))},2200)}
 }
 const now=()=>(au&&au.currentTime>0?au.currentTime:au?Math.min(0,ac.currentTime-t0):ac.currentTime-t0)-offset/1000;
 const SK={};
@@ -456,13 +452,14 @@ function label(msg,H){
 document.fonts?.load('40px Rationale').catch(()=>{});
 let jc={},streak=0,shakeAt=0,shaken=false;
 function judge(txt){jc[txt]=(jc[txt]||0)+1;msg=txt;msgAt=performance.now()}
-const toN=a=>({t:a[0]/1000,l:a[1],k:a[2]||0,d:(a[3]||0)/1000,e:a[1]+Math.sign((a[4]??a[1])-a[1])});
+const toN=a=>({t:a[0]/1000,l:a[1],k:a[2]||0,d:(a[3]||0)/1000,e:a[1]+Math.sign((a[4]??a[1])-a[1]),p:Array.isArray(a[5])&&a[5].length>1&&a[5].every(v=>v===0||v===1||v===2||v===3)?a[5]:null});
+function pathAt(n,at){const P=n.p,f=Math.max(0,Math.min(.9999,(at-n.t)/n.d))*(P.length-1),i=f|0;return P[i]+(P[i+1]-P[i])*(f-i)}
 const buzz=()=>navigator.vibrate&&navigator.vibrate(12);
 function miss(){combo=0;streak++;shakeAt=performance.now();if(streak>=5&&!rec)navigator.vibrate&&navigator.vibrate(70);if(fm>=100){if(++fmiss>=15){fm=0;fmiss=0}}else fm=Math.max(0,fm-8);judge('MISS')}
 function reward(d,full,l){
  streak=0;
  splash(l);
- if(opt.snd)tone(1200,ac.currentTime,.05,'square',.15);
+ if(opt.snd)tone(1200,ac.currentTime,.05,'square',.002*opt.vs);
  const pt=d<.05?300:d<.1?200:100;combo++;maxC=Math.max(maxC,combo);if(full)hit++;
  score+=pt*(now()<fe?2:1);if(now()>=fe)fm=Math.min(100,fm+4);judge(pt==300?'PERFECT':pt==200?'GREAT':'GOOD');buzz();
 }
@@ -564,11 +561,19 @@ function draw(){
  for(const n of notes){
   if(1-(n.t-t)*(opt.sp+1)/3.6<0)break;
   if(n.done)continue;
-  if(n.held){if(!paused&&t>=n.t+n.d){finish(n,n.k!=2||n.held.lane==n.e);continue}}
+  if(n.held){
+   if(!paused&&t>=n.t+n.d){finish(n,n.k!=2||n.held.lane==n.e);continue}
+   if(!paused&&n.p){if(Math.abs(n.held.lane-pathAt(n,t))>.8){n.off=n.off||t;if(t-n.off>.3){finish(n,false);continue}}else n.off=0}
+  }
   else if(n.t-t<(n.wait?-.35:-.16)){n.done=true;miss();continue}
-  const y=n.held?hy:yAt(n.t),x=X(n.l+.5,y),w=lw(y)*.82,h=H*(.025+.04*(y-top)/(hy-top));
+  const y=n.held?hy:yAt(n.t),x=X((n.held&&n.p?pathAt(n,t):n.l)+.5,y),w=lw(y)*.82,h=H*(.025+.04*(y-top)/(hy-top));
   const nc=opt.tc?TC[n.k]:col[n.l];
-  if(n.d>0){const y2=yAt(n.t+n.d),x2=X(n.e+.5,y2),a=lw(y)*.3,b=lw(y2)*.3;g.fillStyle=nc+'99';g.beginPath();g.moveTo(x-a,y);g.lineTo(x+a,y);g.lineTo(x2+b,y2);g.lineTo(x2-b,y2);g.fill();pill(x2,y2,b*2.4,h*.6,nc,'#fff')}
+  if(n.d>0){
+   const P=n.p||[n.l,n.e],step=n.d/(P.length-1),pts=[];
+   for(let q=0;q<P.length;q++){let at=n.t+step*q,lane=P[q];if(n.held&&at<t){if(n.t+step*(q+1)<t)continue;at=t;lane=n.p?pathAt(n,t):n.l}const py=yAt(at);pts.push([X(lane+.5,py),py]);if(py<=top)break}
+   g.fillStyle=nc+'99';
+   for(let q=1;q<pts.length;q++){const[x1,y1]=pts[q-1],[x2,y2]=pts[q],a=lw(y1)*.3,b=lw(y2)*.3;g.beginPath();g.moveTo(x1-a,y1);g.lineTo(x1+a,y1);g.lineTo(x2+b,y2);g.lineTo(x2-b,y2);g.fill();pill(x2,y2,b*(q==pts.length-1?2.4:1.6),h*(q==pts.length-1?.6:.35),nc,'#fff')}
+  }
   if(prev&&prev.t==n.t){const q=X(prev.l+.5,y);g.fillStyle='#fff';g.fillRect(Math.min(q,x),y-2,Math.abs(x-q),4)}
   prev=n;
   const pic=opt.tc?tinted(n.k):SK[shop.skin]?.note,ok=pic&&(pic.getContext||loaded(pic));
@@ -701,16 +706,23 @@ function card(title,lines,buttons){
 }
 const close=()=>{$('card').hidden=true;stats()};
 function result(done){
- const fx=$('sfx');if(!done){fx.currentTime=0;fx.volume=.6;fx.play()?.catch(()=>{});$('bgm').pause()}else fx.pause();
- const acc=Math.round(hit/(notes.length||1)*100),coin=done&&hit?Math.floor(score/500)+10:0;
+ const fx=$(done?'win':'sfx');$('sfx').pause();$('win').pause();fx.currentTime=0;fx.volume=Math.min(1,opt.vs/135);fx.play()?.catch(()=>{});$('bgm').pause();
+ const total=notes.length||1,acc=Math.round(hit/total*100),coin=done&&hit?Math.floor(score/500)+10:0;
  shop.c+=coin;wear();
  const rank=acc>=95?'S':acc>=85?'A':acc>=70?'B':acc>=50?'C':'D';
+ const title=(name||sel.t).replace(/\.[^.]+$/,'').replace(/_/g,' '),old=getStat().songs[title]?.l?.[diff]||[];
+ const judged=['GOOD','GREAT','PERFECT','MISS'].reduce((a,k)=>a+(jc[k]||0),0)||1;
+ const stat=(v,k,sub)=>`<div><b>${v}</b><span>${k}</span><small>${sub}</small></div>`;
  const d=document.createElement('div');d.className='res';
- d.innerHTML=`<div class="rank ${done?'':'no'}"><i>🌿</i><b>${done?rank:'✕'}</b><i>🌿</i><p>${done?'LAGU SELESAI':'FAILED'}</p><span>${face()}</span></div>
- <div><dl><dt>Skor</dt><dd>${score}</dd><dt>Combo maks</dt><dd>${maxC}</dd><dt>Akurasi</dt><dd>${acc}%</dd><dt>Not kena</dt><dd>${hit}/${notes.length}</dd><dt>Rekor</dt><dd>${best}</dd></dl>
- <p>Hadiah: 🪙 +${coin} (total ${shop.c})</p><button>⌂ Menu</button><button class="go">↻ Ulangi</button><button>${testing?'✏ Editor':'🛍 Toko'}</button></div>`;
+ d.innerHTML=`<h3 class="tx"><b></b><small></small></h3><p class="state ${done?'':'no'}">${done?'LAGU SELESAI':'FAILED'}</p>
+ <div class="grid4">${stat(score,'SKOR','Terbaik: '+(old[0]??score))}${stat(`<i class="hex ${done?'':'no'}">${done?rank:'✕'}</i>`,'RANK','Terbaik: '+(old[1]??'-'))}${stat(acc+'%','AKURASI','Terbaik: '+(old[2]??(done?acc:0))+'%')}${stat(maxC,'COMBO','Terbaik: '+(old[3]??maxC))}</div>
+ <div class="grid4 sm">${['GOOD','GREAT','PERFECT','MISS'].map(k=>stat(`${jc[k]||0} (${Math.round((jc[k]||0)/judged*100)}%)`,k,'')).join('')}</div>
+ <p class="coin">Hadiah: 🪙 +${coin} (total ${shop.c})</p>
+ <div class="acts"><button>⌂ Menu</button><button class="go">↻ Ulangi</button><button>${testing?'✏ Editor':'🛍 Toko'}</button></div>`;
+ d.querySelector('h3 b').textContent=title;d.querySelector('h3 small').textContent=sel.a||'';
  const b=d.querySelectorAll('button');b[0].onclick=close;b[1].onclick=()=>start(last);b[2].onclick=testing?()=>{$('card').hidden=true;openEditor()}:()=>store();
- $('card').classList.add('rm');$('card').replaceChildren(d);mascot();$('card').hidden=false;
+ const back2=document.createElement('div');back2.className='rbg';back2.style.backgroundImage=`linear-gradient(#0008,#0008),url("${SK[shop.skin]?.bg?.src||back.src}")`;
+ $('card').classList.add('rm');$('card').replaceChildren(back2,d);mascot();$('card').hidden=false;
 }
 function preview(cv,item){
  const x=cv.getContext('2d'),W=cv.width=480,H=cv.height=300,c=item[5],top=H*.2,hy=H*.8;
@@ -919,7 +931,21 @@ function polish(list,diff){
   if(turn++%3<2)r.push(2,Math.min(450,room-120),to);else r.push(3);
   since=0;
  }
- return out;
+ const res=[];let count=0,turn2=0;
+ for(let i=0;i<out.length;i++){
+  const r=out[i];
+  if(++count<[5,6,6,7][diff]){res.push(r);continue}
+  let k=i+1;while(out[k]&&out[k][0]-r[0]<[900,1000,1100,1200][diff])k++;
+  const len=Math.min(2200,(out[k]?out[k][0]-250:r[0]+1200)-r[0]);
+  if(len<500){res.push(r);continue}
+  const note=[r[0],r[1]];
+  if(turn2++%2){
+   const steps=Math.max(1,Math.min([1,2,3,4][diff],Math.floor(len/360))),side=r[1]<2?1:-1,path=[...Array(steps+1)].map((_,q)=>r[1]+q%2*side);
+   note.push(2,len,path[steps],path);
+  }else note.push(1,len);
+  res.push(note);count=0;i=k-1;
+ }
+ return res;
 }
 function smartCore(x,diff){
  const N=1024,H=256,sr=22050,fps=sr/H,T=Math.max(0,(x.length-N)/H|0),B=60;
@@ -1091,9 +1117,9 @@ $('edit').onclick=openEditor;
 $('ep').onclick=()=>{if(!E.au)return;if(E.au.paused){tc=tc||new AudioContext();tc.resume();E.au.currentTime=E.pos;E.au.playbackRate=rate;E.au.play();$('ep').textContent='⏸'}else stopEd()};
 $('elv').onclick=()=>{const all=document.querySelectorAll('#diff button');all[(diff+1)%4].click();$('elv').textContent='Level: '+['Easy','Normal','Hard','Expert'][diff];info2('Tekan Deteksi otomatis untuk menerapkan level.')};
 let source=4;
-const seen={},opt={bgm:true,tc:true,pm:'next',lang:'id',sp:1,long:true,slide:true,rand:false,snd:false};
+const seen={},opt={bgm:true,tc:true,vm:70,vg:100,vs:80,pm:'next',lang:'id',sp:1,long:true,slide:true,rand:false,snd:false};
 try{Object.assign(opt,JSON.parse(localStorage.nbopt))}catch(e){}
-for(const k in opt){const el=$('o_'+k),box=typeof opt[k]=='boolean';el[box?'checked':'value']=opt[k];el.onchange=()=>{opt[k]=box?el.checked:k=='sp'?+el.value:el.value;try{localStorage.nbopt=JSON.stringify(opt)}catch(e){}}}
+for(const k in opt){const el=$('o_'+k),box=typeof opt[k]=='boolean';el[box?'checked':'value']=opt[k];el.onchange=()=>{opt[k]=box?el.checked:k=='sp'||k[0]=='v'?+el.value:el.value;try{localStorage.nbopt=JSON.stringify(opt)}catch(e){}}}
 $('evo').onclick=()=>{source=(source+1)%5;$('evo').textContent='Sumber: '+['Hentakan','Musik+Vokal','Drum+Bass','Nada Vokal','Pintar'][source];info2('Tekan Deteksi otomatis untuk menerapkan.')};
 $('ecl').onclick=()=>{if(!E.n.length)return;E.undo.push(E.n);E.n=[];info2('Semua not dihapus. Tekan ↶ untuk mengembalikan.')};
 function dragScroll(el){
@@ -1198,7 +1224,7 @@ function pauseMenu(view){
  const row=(name,value,minus,plus)=>{const r=document.createElement('div'),a=document.createElement('span'),m=document.createElement('em');a.textContent=name;m.textContent=value;r.append(a,btn('−',minus),m,btn('+',plus));return r};
  const save=()=>{
   try{localStorage.nbopt=JSON.stringify(opt);localStorage.nbo=offset}catch(e){}
-  $('o_sp').value=opt.sp;$('o_snd').checked=opt.snd;$('o_tc').checked=opt.tc;$('off').value=offset;$('ov').textContent=offset+' ms';
+  $('o_sp').value=opt.sp;$('o_vg').value=opt.vg;$('o_vs').value=opt.vs;if(au)au.volume=opt.vg/100;$('o_snd').checked=opt.snd;$('o_tc').checked=opt.tc;$('off').value=offset;$('ov').textContent=offset+' ms';
   const dd=$('o_sp').nextElementSibling;if(dd)dd.textContent=opt.sp+'x ▾';
   pauseMenu('set');
  };
@@ -1207,6 +1233,8 @@ function pauseMenu(view){
   title('PENGATURAN'),
   row('Kecepatan not',opt.sp+'x',()=>{opt.sp=Math.max(1,opt.sp-.5);save()},()=>{opt.sp=Math.min(5,opt.sp+.5);save()}),
   row('Delay',offset+' ms',()=>{offset=Math.max(-200,offset-10);save()},()=>{offset=Math.min(300,offset+10);save()}),
+  row('Volume lagu',opt.vg+'%',()=>{opt.vg=Math.max(0,opt.vg-10);save()},()=>{opt.vg=Math.min(100,opt.vg+10);save()}),
+  row('Volume efek',opt.vs+'%',()=>{opt.vs=Math.max(0,opt.vs-10);save()},()=>{opt.vs=Math.min(100,opt.vs+10);save()}),
   flag('Suara ketukan','snd'),flag('Warna jenis not','tc'),
   btn('← Kembali',()=>pauseMenu(),'hot')
  ]:[
@@ -1405,7 +1433,7 @@ try{folded=localStorage.npfold=='1'}catch(e){}
 function menuMusic(){
  const a=$('bgm'),game=playing||busy,ed=!$('ed').hidden,on=opt.bgm&&!hold&&!game&&!ed&&!document.hidden&&($('card').hidden||!$('card').querySelector('.res'));
  a.loop=opt.pm=='one';
- if(!on){if(!a.paused)a.pause();a.volume=0}else{if(a.paused){a.volume=0;a.play()?.catch(()=>{})}a.volume=Math.min(.5,a.volume+.018)}
+ if(!on){if(!a.paused)a.pause();a.volume=0}else{if(a.paused){a.volume=0;a.play()?.catch(()=>{})}const top=opt.vm/140;a.volume=Math.min(top,a.volume+top*.036)}
  const title=game?(name||sel.t).replace(/\.[^.]+$/,'').replace(/_/g,' '):ed?E?.x.t:opt.bgm?PL[pi].t:'';
  const t=$('npt'),icon=hold?'▶':'⏸';
  if(t.textContent!==(title||''))t.textContent=title||'';
