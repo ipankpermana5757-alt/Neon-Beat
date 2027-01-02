@@ -1,0 +1,145 @@
+[
+ {
+  "f": "Starlight_Moe.mp3",
+  "n": "Lampu Pertama",
+  "d": 0,
+  "pre": [
+   [
+    "",
+    "Malam di NOVA-7. Neon mendengarkan musik di atap."
+   ],
+   [
+    "???",
+    "Kamu... bisa dengar aku?"
+   ],
+   [
+    "",
+    "Seluruh kota padam. Hanya headphone Neon yang masih menyala."
+   ],
+   [
+    "Aria",
+    "Akhirnya ada yang mendengarku."
+   ],
+   [
+    "Neon",
+    "Hologram bisa ngomong?!"
+   ],
+   [
+    "Aria",
+    "Aku Aria. Ketuk not saat sampai di garis."
+   ]
+  ],
+  "win": [
+   [
+    "",
+    "Satu lampu kota menyala."
+   ]
+  ]
+ },
+ {
+  "f": "6_mini_Neon_Beat.mp3",
+  "n": "Jalan Pulang",
+  "d": 0,
+  "pre": [
+   [
+    "Neon",
+    "Jalan rumahku masih gelap."
+   ],
+   [
+    "Aria",
+    "Tahan not panjang sampai ujungnya."
+   ]
+  ],
+  "win": [
+   [
+    "",
+    "Toko musik di sudut jalan bernyanyi lagi."
+   ]
+  ]
+ },
+ {
+  "f": "6_mini_Starlight_Moe.mp3",
+  "n": "Sinyal Kacau",
+  "d": 1,
+  "pre": [
+   [
+    "Aria",
+    "Ada yang mengacak sinyalnya."
+   ],
+   [
+    "Neon",
+    "Tenang, jempolku lincah!"
+   ]
+  ],
+  "win": [
+   [
+    "???",
+    "Berisik."
+   ]
+  ]
+ },
+ {
+  "f": "Go_Neon_Beat.mp3",
+  "n": "Menara Pemancar",
+  "d": 1,
+  "pre": [
+   [
+    "Neon",
+    "Suara siapa itu?"
+   ],
+   [
+    "Aria",
+    "Zero."
+   ],
+   [
+    "Neon",
+    "Kok kamu kenal?"
+   ],
+   [
+    "Aria",
+    "...Lari dulu."
+   ]
+  ],
+  "win": [
+   [
+    "",
+    "Menara pemancar terlihat."
+   ]
+  ]
+ },
+ {
+  "f": "Neon_Beat.mp3",
+  "n": "BOSS: Zero",
+  "d": 1,
+  "pre": [
+   [
+    "Zero",
+    "Jadi frekuensi terakhir sudah bangun."
+   ],
+   [
+    "Neon",
+    "Kembalikan musik kotaku!"
+   ],
+   [
+    "Zero",
+    "Tanya Aria siapa yang mematikannya."
+   ]
+  ],
+  "win": [
+   [
+    "Aria",
+    "Aku bisa jelaskan..."
+   ],
+   [
+    "",
+    "Hologramnya berubah merah, lalu padam. Bersambung."
+   ]
+  ],
+  "lose": [
+   [
+    "Zero",
+    "Lihat? Sunyi lebih damai."
+   ]
+  ]
+ }
+]
