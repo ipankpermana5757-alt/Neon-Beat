@@ -1,10 +1,25 @@
 name: Build APK
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Rapikan repo
+        run: |
+          shopt -s nullglob
+          for z in rapi*.zip; do
+            unzip -o "$z" && rm "$z"
+            mkdir -p assets/music
+            for f in *.mp3; do mv "$f" assets/music/; done
+            git config user.name "neon-bot"
+            git config user.email "neon-bot@users.noreply.github.com"
+            git add -A
+            git commit -m "Rapikan repo"
+            git push
+          done
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -13,7 +28,9 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: |
-          mkdir www && cp neon-beat.html www/index.html
+          mkdir -p www/assets && cp neon-beat.html www/index.html
+          cp -r assets/images assets/audio www/assets/
+          cp -r data www/
           shopt -s nullglob
           for f in assets/music/*.mp3 *.mp3; do n="${f##*/}"; cp "$f" "www/${n// /_}"; done
           npm init -y
